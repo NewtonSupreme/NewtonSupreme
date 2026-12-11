@@ -18,7 +18,7 @@
 <circle cx="106" cy="100" r="4" fill="#34D399"><animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/></circle>
 <text x="118" y="100" fill="#22D3EE" font-size="12" font-weight="600" text-anchor="start" dominant-baseline="middle" >Los Salias, Miranda · Disponible para trabajo remoto</text>
 <circle cx="48" cy="156" r="4" fill="#22D3EE"/>
-<text x="62" y="142" fill="#F8FAFC" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="middle" >1.203</text>
+<text x="62" y="142" fill="#F8FAFC" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="middle" >1.205</text>
 <text x="62" y="168" fill="#94A3B8" font-size="13" font-weight="600" text-anchor="start" dominant-baseline="middle" >Contribuciones</text>
 <text x="62" y="186" fill="#94A3B8" font-size="11" font-weight="400" text-anchor="start" dominant-baseline="middle" >último año</text>
 <circle cx="260" cy="156" r="4" fill="#22D3EE"/>
