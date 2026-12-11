@@ -1,0 +1,139 @@
+{
+  "commits_year": 463,
+  "public_repos": 15,
+  "stars": 1,
+  "current_streak": 1,
+  "longest_streak": 19,
+  "total_contributions": 1205,
+  "weekly": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    13,
+    16,
+    2,
+    3,
+    24,
+    45,
+    25,
+    33,
+    38,
+    3,
+    36,
+    44,
+    49,
+    30,
+    17,
+    6,
+    41,
+    55,
+    17,
+    5,
+    47,
+    27,
+    33,
+    14,
+    90,
+    66,
+    15,
+    20,
+    109,
+    23,
+    1,
+    2,
+    2,
+    21,
+    10,
+    19,
+    39,
+    40,
+    106,
+    0,
+    1,
+    0,
+    10
+  ],
+  "languages": {
+    "Python": 208239,
+    "TypeScript": 5534277,
+    "JavaScript": 279716,
+    "Aiken": 9296,
+    "Just": 7776,
+    "Shell": 20445,
+    "PLpgSQL": 122930,
+    "CSS": 164039,
+    "HTML": 508717,
+    "Java": 22042,
+    "PHP": 52175,
+    "Hack": 20650
+  },
+  "repos": {
+    "NewtonSupreme": {
+      "stars": 0,
+      "language": "Python"
+    },
+    "fundora": {
+      "stars": 0,
+      "language": "TypeScript"
+    },
+    "lycos-team-whatsapp-bot": {
+      "stars": 0,
+      "language": "TypeScript"
+    },
+    "Portafolio_V2": {
+      "stars": 0,
+      "language": "HTML"
+    },
+    "Web-Scraper-Python": {
+      "stars": 0,
+      "language": "Python"
+    },
+    "Programacion-de-Ejercicios-en-Python-GUI": {
+      "stars": 0,
+      "language": "Python"
+    },
+    "Programacion-Avanzada-JavaScript": {
+      "stars": 0,
+      "language": "JavaScript"
+    },
+    "aa": {
+      "stars": 0,
+      "language": null
+    },
+    "Ejercicios-JS-S1": {
+      "stars": 0,
+      "language": "HTML"
+    },
+    "Portafolio": {
+      "stars": 0,
+      "language": "CSS"
+    },
+    "Java-GUI-NewBank": {
+      "stars": 0,
+      "language": "Java"
+    },
+    "Reconocimiento-Facial": {
+      "stars": 0,
+      "language": "Python"
+    },
+    "SmartTech-Panel": {
+      "stars": 0,
+      "language": "PHP"
+    },
+    "TechSmart-Ecommerce": {
+      "stars": 0,
+      "language": "HTML"
+    },
+    "HomeMaster-Page.github.io": {
+      "stars": 1,
+      "language": "HTML"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# Genera las tarjetas de estadísticas, lenguajes, racha, actividad y trofeos.
+# Regenera los SVG del perfil con la API de GitHub.
 # Requiere permiso de escritura para Actions:
 # Settings > Actions > General > Workflow permissions > Read and write permissions.
 name: Métricas del perfil
@@ -28,19 +28,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generar tarjetas
+      - name: Generar el sistema visual
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: NewtonSupreme
-        run: python scripts/generate_profile_assets.py --metrics
+        run: python scripts/generate_profile_assets.py
 
-      - name: Publicar tarjetas
+      - name: Publicar los SVG
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/metrics
+          git add assets scripts/metrics_snapshot.json README.md
           if git diff --staged --quiet; then
-            echo "Sin cambios en las métricas."
+            echo "Sin cambios en el perfil."
             exit 0
           fi
           git commit -m "ci: actualizar métricas del perfil"
