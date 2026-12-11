@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="168" viewBox="0 0 760 168" role="img" aria-label="Cierre" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="168" viewBox="0 0 760 168" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cierre" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title>Cierre</title>
   <desc>NewApps, sistemas e inteligencia artificial, trabajo remoto.</desc>
   
-  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.38"/></filter></defs>
-  <rect x="14.0" y="14.0" width="732.0" height="134.0" rx="36" fill="#ACE524" filter="url(#shadow)"/>
-<text x="380.0" y="62.0" fill="#000000" font-size="42" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="-1.2">NewApps</text>
-<text x="380.0" y="106.0" fill="#000000" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">Sistemas e inteligencia artificial</text>
-<text x="380.0" y="138.0" fill="#000000" font-size="22" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="0.6">Trabajo remoto</text>
+  <defs>
+    <clipPath id="frame"><rect width="760" height="168" rx="26"/></clipPath>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ACE524" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ACE524" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="760" height="168" fill="#0A0A0A"/>
+    <rect width="760" height="6" fill="#ACE524"/>
+    
+<text x="380.0" y="54.0" fill="#FFFFFF" font-size="40" font-weight="700" text-anchor="middle" dominant-baseline="central">NewApps</text>
+<text x="380.0" y="96.0" fill="#C8C8C8" font-size="26" font-weight="400" text-anchor="middle" dominant-baseline="central">Sistemas e inteligencia artificial</text>
+<rect x="266.6" y="116" width="226.7" height="34" rx="17" fill="#ACE524"/>
+<text x="380.0" y="133.0" fill="#000000" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central" letter-spacing="1.1">TRABAJO REMOTO</text>
+</g><rect x="1.25" y="1.25" width="757.5" height="165.5" rx="25" fill="none" stroke="#3A3A3A" stroke-width="2.5"/>
 </svg>

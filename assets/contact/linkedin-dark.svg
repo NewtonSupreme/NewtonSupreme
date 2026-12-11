@@ -1,13 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="148" viewBox="0 0 760 148" role="img" aria-label="LinkedIn" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="132" viewBox="0 0 760 132" preserveAspectRatio="xMidYMid meet" role="img" aria-label="LinkedIn" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title>LinkedIn</title>
   <desc>LinkedIn de Leandro Márquez</desc>
   
-  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.38"/></filter></defs>
-  <rect x="14.0" y="14.0" width="732.0" height="116.0" rx="58.0" fill="#FFFFFF" filter="url(#shadow)"/>
-<rect x="14.0" y="14.0" width="732.0" height="116.0" rx="58.0" fill="none" stroke="#000000" stroke-width="2.5"/>
-<circle cx="54.0" cy="72.0" r="8" fill="#ACE524"/>
-<text x="74.0" y="60.0" fill="#000000" font-size="34" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="-0.6">LinkedIn</text>
-<text x="74.0" y="100.0" fill="#000000" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">linkedin.com/in/leandromarquezdev</text>
-<text x="718.0" y="80.0" fill="#000000" font-size="32" font-weight="800" text-anchor="end" dominant-baseline="central">↗</text>
+  <defs>
+    <clipPath id="frame"><rect width="760" height="132" rx="26"/></clipPath>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ACE524" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ACE524" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="760" height="132" fill="#0A0A0A"/>
+    <rect width="760" height="6" fill="#ACE524"/>
+    
+<rect x="28" y="28" width="76" height="76" rx="22" fill="#141414" stroke="#2A2A2A" stroke-width="1.5"/>
+<g transform="translate(46 46) scale(1.7)"><circle cx="6.4" cy="6.2" r="1.25" fill="#ACE524"/><path fill="none" stroke="#ACE524" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6.4 10.4 V18.4 M11.2 18.4 V13.6 A2.5 2.5 0 0 1 16.2 13.6 V18.4 M11.2 10.6 V18.4"/></g>
+<text x="124.0" y="52.0" fill="#FFFFFF" font-size="32" font-weight="700" text-anchor="start" dominant-baseline="central">LinkedIn</text>
+<text x="124.0" y="90.0" fill="#C8C8C8" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">leandromarquezdev</text>
+<circle cx="702" cy="66" r="26" fill="#ACE524"/>
+<text x="702.0" y="66.0" fill="#000000" font-size="26" font-weight="700" text-anchor="middle" dominant-baseline="central">↗</text>
+</g><rect x="1.25" y="1.25" width="757.5" height="129.5" rx="25" fill="none" stroke="#3A3A3A" stroke-width="2.5"/>
 </svg>

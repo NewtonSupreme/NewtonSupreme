@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="133" viewBox="0 0 760 133" role="img" aria-label="Calendario público" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-  <title>Calendario público</title>
-  <desc>Actividad en GitHub</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="140" viewBox="0 0 760 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Actividad" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>Actividad</title>
+  <desc>Actividad en GitHub este año</desc>
   
-  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.38"/></filter></defs>
-  <rect x="8.0" y="8.0" width="161.2" height="46.0" rx="23.0" fill="#ACE524"/>
-<text x="88.6" y="31.0" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="1.5">ACTIVIDAD</text>
-<text x="8.0" y="100.7" fill="#FFFFFF" font-size="56" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="-1.6">Calendario público</text>
+  <defs>
+    <clipPath id="frame"><rect width="760" height="140" rx="26"/></clipPath>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ACE524" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ACE524" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="760" height="140" fill="#0A0A0A"/>
+    <rect width="760" height="6" fill="#ACE524"/>
+    
+<rect x="32" y="26" width="138.2" height="34" rx="17" fill="#ACE524"/>
+<text x="50.0" y="43.0" fill="#000000" font-size="18" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="1.1">ESTE AÑO</text>
+<text x="32.0" y="100.0" fill="#FFFFFF" font-size="40" font-weight="700" text-anchor="start" dominant-baseline="central">Actividad</text>
+</g><rect x="1.25" y="1.25" width="757.5" height="137.5" rx="25" fill="none" stroke="#3A3A3A" stroke-width="2.5"/>
 </svg>

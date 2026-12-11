@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="332" viewBox="0 0 760 332" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Logros de GitHub" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>Logros de GitHub</title>
+  <desc>Logros públicos verificados en el perfil de GitHub.</desc>
+  <style><![CDATA[
+.pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sheen { animation: sheen 5.6s ease-in-out infinite; }
+.draw { animation: draw 2.6s cubic-bezier(.22,.8,.3,1) forwards; }
+.bar { transform-box: fill-box; transform-origin: left center; animation: bar 1.15s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes sheen { from { transform: translateX(0); } to { transform: translateX(920px); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bar { from { transform: scaleX(0.05); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .pulse, .sheen, .draw, .bar { animation: none; }
+  .draw { stroke-dashoffset: 0; }
+  .sheen { opacity: 0; }
+}
+]]></style>
+  <defs>
+    <clipPath id="frame"><rect width="760" height="332" rx="26"/></clipPath>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ACE524" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ACE524" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="760" height="332" fill="#0A0A0A"/>
+    <rect width="760" height="6" fill="#ACE524"/>
+    <rect class="sheen" x="-150" y="0" width="110" height="6" fill="#FFFFFF" opacity="0.72"/>
+<rect x="32.0" y="26.0" width="101.9" height="30" rx="15" fill="#ACE524"/>
+<text x="46.0" y="41.0" fill="#000000" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="0.9">LOGROS</text>
+<text x="32.0" y="96.0" fill="#FFFFFF" font-size="44" font-weight="700" text-anchor="start" dominant-baseline="central">GitHub</text>
+<text x="32.0" y="140.0" fill="#C8C8C8" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">Logros públicos del perfil.</text>
+<rect x="28" y="172" width="704" height="132" rx="24" fill="#000000" stroke="#2A2A2A" stroke-width="1.5"/>
+<rect x="48.0" y="198.0" width="80.0" height="80.0" rx="22.4" fill="#000000" stroke="#ACE524" stroke-width="1.6"/><g transform="translate(60.80 210.80) scale(1.13333)">
+        <rect x="4" y="16" width="16" height="11" rx="3" fill="#FFFFFF"/>
+        <rect x="28" y="16" width="16" height="11" rx="3" fill="#FFFFFF"/>
+        <path d="M20 21h8" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M4 20H1M47 20h-3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M8 20h8M32 20h8" stroke="#ACE524" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+<text x="148.0" y="224.0" fill="#FFFFFF" font-size="32" font-weight="700" text-anchor="start" dominant-baseline="central">YOLO</text>
+<text x="148.0" y="262.0" fill="#C8C8C8" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">Pull request fusionado sin revisión</text>
+</g><rect x="1.25" y="1.25" width="757.5" height="329.5" rx="25" fill="none" stroke="#3A3A3A" stroke-width="2.5"/>
+</svg>
