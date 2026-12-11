@@ -1,77 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="846" height="300" viewBox="0 0 846 300" role="img" aria-label="Leandro Márquez, ingeniero de sistemas" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="492" viewBox="0 0 760 492" role="img" aria-label="Leandro Márquez, ingeniero de sistemas" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title>Leandro Márquez, ingeniero de sistemas</title>
-  <desc>Disponible para trabajo remoto. Ingeniero de Sistemas, mención IA, fundador de NewApps.</desc>
+  <desc>Disponible para trabajo remoto. Ingeniero de Sistemas, mención IA, Summa Cum Laude, fundador de NewApps.</desc>
   <style><![CDATA[
-.pulse { animation: pulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.glow { animation: glow 12s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
-@keyframes glow { 0%, 100% { opacity: 0.42; } 50% { opacity: 1; } }
+.driftA, .driftB { transform-box: fill-box; transform-origin: center; }
+.driftA { animation: driftA 18s ease-in-out infinite; }
+.driftB { animation: driftB 22s ease-in-out infinite; }
+.pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ring { animation: ring 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes driftA { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(18px, 12px); } }
+@keyframes driftB { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-14px, 8px); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes ring { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
 @media (prefers-reduced-motion: reduce) {
-  .pulse, .glow { animation: none; }
-  .motion { display: none; }
+  .driftA, .driftB, .pulse, .ring { animation: none; }
+  .ring, .motion { opacity: 0; }
 }
 ]]></style>
-  <clipPath id="heroClip"><rect width="846" height="300" rx="18"/></clipPath>
-<linearGradient id="gridFade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.42" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.74" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0.35"/></linearGradient>
-<mask id="gridMask"><rect width="846" height="300" fill="url(#gridFade)"/></mask>
-<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.75" fill="#cbd5e1"/></pattern>
-<radialGradient id="glowA" cx="16%" cy="0%" r="58%"><stop offset="0" stop-color="#0284c7" stop-opacity="0.1"/><stop offset="70%" stop-color="#0284c7" stop-opacity="0"/></radialGradient>
-<radialGradient id="glowB" cx="78%" cy="38%" r="42%"><stop offset="0" stop-color="#059669" stop-opacity="0.06999999999999999"/><stop offset="72%" stop-color="#059669" stop-opacity="0"/></radialGradient>
-<g clip-path="url(#heroClip)">
-<rect width="846" height="300" fill="#ffffff"/>
-<rect width="846" height="300" fill="url(#dots)" mask="url(#gridMask)" opacity="0.9"/>
-<ellipse class="glow" cx="150" cy="20" rx="280" ry="150" fill="url(#glowA)"/>
-<ellipse cx="690" cy="110" rx="180" ry="110" fill="url(#glowB)"/>
-<path d="M520 46 V208 M520 70 H830 M520 196 H830" fill="none" stroke="#e2e8f0" stroke-width="1" opacity="0.85"/>
-<defs>
-<path id="route0" d="M 548.0 78.0 Q 593.3 79.1 628.0 50.0 Q 670.3 34.0 714.0 46.0 Q 747.7 75.0 792.0 78.0 Q 788.0 109.3 816.0 124.0" fill="none"/>
-<path id="route1" d="M 574.0 162.0 Q 629.0 149.9 674.0 116.0 Q 709.3 154.0 758.0 172.0 Q 797.2 160.3 816.0 124.0" fill="none"/>
-<filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<path d="M 548.0 78.0 Q 593.3 79.1 628.0 50.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 628.0 50.0 Q 670.3 34.0 714.0 46.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 714.0 46.0 Q 747.7 75.0 792.0 78.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 792.0 78.0 Q 788.0 109.3 816.0 124.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 816.0 124.0 Q 797.2 160.3 758.0 172.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 758.0 172.0 Q 709.9 172.4 668.0 196.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 668.0 196.0 Q 616.2 192.2 574.0 162.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 574.0 162.0 Q 576.3 115.3 548.0 78.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 674.0 116.0 Q 659.2 77.3 628.0 50.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 674.0 116.0 Q 730.5 89.4 792.0 78.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 674.0 116.0 Q 709.3 154.0 758.0 172.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<path d="M 674.0 116.0 Q 629.0 149.9 574.0 162.0" fill="none" stroke="#0284c7" stroke-opacity="0.38" stroke-width="1"/>
-<circle cx="548" cy="78" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="548" cy="78" r="1.45" fill="#0284c7"/>
-<circle cx="628" cy="50" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="628" cy="50" r="1.45" fill="#0284c7"/>
-<circle cx="714" cy="46" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="714" cy="46" r="1.45" fill="#0284c7"/>
-<circle cx="792" cy="78" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="792" cy="78" r="1.45" fill="#0284c7"/>
-<circle cx="816" cy="124" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="816" cy="124" r="1.45" fill="#0284c7"/>
-<circle cx="758" cy="172" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="758" cy="172" r="1.45" fill="#0284c7"/>
-<circle cx="668" cy="196" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="668" cy="196" r="1.45" fill="#0284c7"/>
-<circle cx="574" cy="162" r="4.6" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="574" cy="162" r="1.45" fill="#0284c7"/>
-<circle cx="674" cy="116" r="6.4" fill="#ffffff" stroke="#0284c7" stroke-width="1"/><circle cx="674" cy="116" r="2.15" fill="#059669"/>
+  <defs>
+    <clipPath id="frame"><rect width="760" height="492" rx="28"/></clipPath>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 H 0 V 32" fill="none" stroke="#047857" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2fbf7"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
+      <stop offset="0" stop-color="#047857" stop-opacity="0.2"/>
+      <stop offset="72%" stop-color="#047857" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
+      <stop offset="0" stop-color="#059669" stop-opacity="0.13"/>
+      <stop offset="70%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#047857" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#047857" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="760" height="492" fill="url(#wash)"/>
+    <rect width="760" height="492" fill="url(#grid)" opacity="0.45"/>
+    <ellipse class="driftA" cx="638" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
+    <ellipse class="driftB" cx="30" cy="482" rx="240" ry="130" fill="url(#glowB)"/>
+    <rect width="760" height="110" fill="url(#sheen)"/>
+<rect x="40" y="32" width="560.8" height="52" rx="26" fill="#ffffff" stroke="#047857" stroke-opacity="0.55"/>
+<circle class="ring" cx="66" cy="58" r="8" fill="none" stroke="#047857" stroke-width="1.5"/>
+<circle class="pulse" cx="66" cy="58" r="6" fill="#047857"/>
+<text x="84.0" y="58.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="0.35">DISPONIBLE PARA TRABAJO REMOTO</text>
+<rect x="40" y="108" width="64" height="5" rx="2.5" fill="#047857"/>
+<text x="40.0" y="172.0" fill="#052e22" font-size="66" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="-0.6">Leandro Márquez</text>
+<text x="40.0" y="230.0" fill="#047857" font-size="30" font-weight="700" text-anchor="start" dominant-baseline="central">@NewtonSupreme</text>
+<text x="40.0" y="278.0" fill="#1a4f3e" font-size="30" font-weight="400" text-anchor="start" dominant-baseline="central">Ingeniero de Sistemas · IA · Full Stack</text>
+<path d="M40 318 H720" fill="none" stroke="#b7e7d4" stroke-width="1.5"/>
+<text x="40.0" y="364.0" fill="#047857" font-size="32" font-weight="700" text-anchor="start" dominant-baseline="central">Summa Cum Laude</text>
+<text x="40.0" y="412.0" fill="#1a4f3e" font-size="28" font-weight="400" text-anchor="start" dominant-baseline="central">Fundador de NewApps · Venezuela</text>
 <g class="motion">
-<circle r="2.35" fill="#0284c7" filter="url(#soft)"><animateMotion dur="8.5s" begin="0s" repeatCount="indefinite" calcMode="linear"><mpath href="#route0" xlink:href="#route0"/></animateMotion></circle>
-<circle r="2.35" fill="#0284c7" filter="url(#soft)"><animateMotion dur="11s" begin="2.2s" repeatCount="indefinite" calcMode="linear"><mpath href="#route1" xlink:href="#route1"/></animateMotion></circle>
+<path id="orbit" d="M724 430 m -26 0 a 26 26 0 1 1 52 0 a 26 26 0 1 1 -52 0" fill="none"/>
+<circle r="4" fill="#047857"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#orbit" xlink:href="#orbit"/></animateMotion></circle>
 </g>
-<path d="M 27 16 H 16 V 27" fill="none" stroke="#e2e8f0" stroke-width="1" opacity="0.7"/>
-<path d="M 819 16 H 830 V 27" fill="none" stroke="#e2e8f0" stroke-width="1" opacity="0.7"/>
-<path d="M 27 284 H 16 V 273" fill="none" stroke="#e2e8f0" stroke-width="1" opacity="0.7"/>
-<path d="M 819 284 H 830 V 273" fill="none" stroke="#e2e8f0" stroke-width="1" opacity="0.7"/>
-<rect x="40" y="28" width="288.0" height="28" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-<circle class="pulse" cx="56" cy="42" r="3.4" fill="#059669"/>
-<text x="68.0" y="42.0" fill="#0f172a" font-size="11" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="1.05">DISPONIBLE PARA TRABAJO REMOTO</text>
-<rect x="40" y="76" width="36" height="2" rx="1" fill="#0284c7"/>
-<text x="40.0" y="118.0" fill="#0f172a" font-size="42" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="-0.4">Leandro Márquez</text>
-<text x="40.0" y="162.0" fill="#0284c7" font-size="15" font-weight="400" text-anchor="start" dominant-baseline="central">@NewtonSupreme</text>
-<text x="40.0" y="192.0" fill="#475569" font-size="15" font-weight="400" text-anchor="start" dominant-baseline="central">Ingeniero de Sistemas · Mención IA · Full Stack Developer</text>
-<path d="M40 228 H806" fill="none" stroke="#e2e8f0" stroke-width="1"/>
-<rect x="40.0" y="261" width="5" height="5" rx="1" fill="#059669"/>
-<text x="52.0" y="264.0" fill="#475569" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="central">Summa Cum Laude</text>
-<rect x="351.0" y="261" width="5" height="5" rx="1" fill="#0284c7"/>
-<text x="363.0" y="264.0" fill="#475569" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="central">Fundador de NewApps</text>
-<rect x="681.7" y="261" width="5" height="5" rx="1" fill="#475569"/>
-<text x="693.7" y="264.0" fill="#475569" font-size="12" font-weight="400" text-anchor="start" dominant-baseline="central">Venezuela (UTC-4)</text>
-</g>
-<rect x="0.5" y="0.5" width="845.0" height="299.0" rx="18" fill="none" stroke="#e2e8f0"/>
+<circle cx="724" cy="430" r="26" fill="none" stroke="#047857" stroke-opacity="0.45" stroke-width="1.5"/>
+</g><rect x="1" y="1" width="758" height="490" rx="27" fill="none" stroke="#b7e7d4" stroke-width="1.5"/>
 </svg>

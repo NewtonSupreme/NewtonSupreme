@@ -1,12 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276" height="64" viewBox="0 0 276 64" role="img" aria-label="Portafolio" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="132" viewBox="0 0 760 132" role="img" aria-label="Portafolio" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title>Portafolio</title>
   <desc>Portafolio de Leandro Márquez</desc>
   
-  <rect x="4.5" y="0.5" width="267.0" height="63.0" rx="16" fill="#111622" stroke="#1f2937"/>
-<rect x="18.0" y="15.0" width="34" height="34" rx="9" fill="#0b0e14" stroke="#283548"/>
-<g transform="translate(23.0 20.0)"><rect fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="3.5" width="11" height="11" rx="1.6"/><path fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M11 13 L19.5 4.5 M14.5 4.5 H19.5 V9.5"/></g>
-<text x="62.0" y="24.0" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="start" dominant-baseline="central">Portafolio</text>
-<text x="62.0" y="44.0" fill="#94a3b8" font-size="11" font-weight="400" text-anchor="start" dominant-baseline="central">leandro-marquez.netlify.app</text>
-<text x="250.0" y="32.0" fill="#38bdf8" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">↗</text>
+  <defs>
+    <clipPath id="frame"><rect width="760" height="132" rx="28"/></clipPath>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 H 0 V 32" fill="none" stroke="#4ade80" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1c16"/>
+      <stop offset="1" stop-color="#050a08"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
+      <stop offset="0" stop-color="#4ade80" stop-opacity="0.4"/>
+      <stop offset="72%" stop-color="#4ade80" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.26"/>
+      <stop offset="70%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ade80" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="760" height="132" fill="url(#wash)"/>
+    <rect width="760" height="132" fill="url(#grid)" opacity="0.45"/>
+    <ellipse cx="638" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
+    <ellipse cx="30" cy="122" rx="240" ry="130" fill="url(#glowB)"/>
+    <rect width="760" height="110" fill="url(#sheen)"/>
+<rect x="28" y="28" width="76" height="76" rx="22" fill="#07110d" stroke="#1c4a38"/>
+<g transform="translate(46 46) scale(1.7)"><rect fill="none" stroke="#4ade80" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="3.2" y="3.2" width="10" height="10" rx="1.6"/><path fill="none" stroke="#4ade80" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M10.2 13.2 L20 3.6 M15 3.6 H20 V8.6"/></g>
+<text x="124.0" y="52.0" fill="#f4fbf7" font-size="32" font-weight="700" text-anchor="start" dominant-baseline="central">Portafolio</text>
+<text x="124.0" y="90.0" fill="#c9ebdc" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">leandro-marquez.netlify.app</text>
+<circle cx="702" cy="66" r="24" fill="#4ade80"/>
+<text x="702.0" y="66.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="middle" dominant-baseline="central">↗</text>
+</g><rect x="1" y="1" width="758" height="130" rx="27" fill="none" stroke="#1c4a38" stroke-width="1.5"/>
 </svg>

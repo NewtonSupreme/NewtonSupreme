@@ -1,10 +1,10 @@
 {
-  "commits_year": 463,
+  "commits_year": 469,
   "public_repos": 15,
   "stars": 1,
   "current_streak": 1,
   "longest_streak": 19,
-  "total_contributions": 1205,
+  "total_contributions": 1212,
   "weekly": [
     0,
     0,
@@ -58,30 +58,30 @@
     0,
     1,
     0,
-    10
+    17
   ],
   "languages": {
-    "Python": 208239,
-    "TypeScript": 5534277,
-    "JavaScript": 279716,
-    "Aiken": 9296,
-    "Just": 7776,
-    "Shell": 20445,
+    "TypeScript": 5806150,
+    "Aiken": 60837,
+    "JavaScript": 279715,
+    "Just": 9501,
+    "CSS": 172191,
+    "Shell": 20802,
+    "HTML": 509260,
+    "Python": 235791,
     "PLpgSQL": 122930,
-    "CSS": 164039,
-    "HTML": 508717,
     "Java": 22042,
     "PHP": 52175,
     "Hack": 20650
   },
   "repos": {
-    "NewtonSupreme": {
-      "stars": 0,
-      "language": "Python"
-    },
     "fundora": {
       "stars": 0,
       "language": "TypeScript"
+    },
+    "NewtonSupreme": {
+      "stars": 0,
+      "language": "Python"
     },
     "lycos-team-whatsapp-bot": {
       "stars": 0,

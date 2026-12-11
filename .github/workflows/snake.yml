@@ -26,8 +26,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#0284c7&color_dots=#f1f5f9,#d1fae5,#6ee7b7,#059669,#064e3b
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#38bdf8&color_dots=#111622,#042f2e,#065f46,#34d399,#a7f3d0
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#047857&color_dots=#f2fbf7,#d1fae5,#6ee7b7,#10b981,#047857
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#4ade80&color_dots=#050a08,#064e3b,#059669,#34d399,#d1fae5
 
       - name: Publicar en la rama output
         uses: crazy-max/ghaction-github-pages@df5cc2bfa78282ded844b354faee141f06b41865 # v4.2.0
