@@ -655,8 +655,8 @@ h2 {
 .phone.dark .home i { background: #FFFFFF; }
 `;
 
-function pageFor(card, mode) {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${cardHTML(card, mode)}</body></html>`;
+function pageFor(card, mode, index) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${cardHTML(card, mode, index)}</body></html>`;
 }
 
 function toWebp(png, webp) {
@@ -691,8 +691,9 @@ if (only && existsSync(manifestPath)) {
 
 for (const card of selected) {
   for (const mode of ["dark", "light"]) {
+    const index = CARDS.findIndex((item) => item.slug === card.slug);
     const htmlPath = `${tmp}/${card.slug}-${mode}.html`;
-    writeFileSync(htmlPath, pageFor(card, mode));
+    writeFileSync(htmlPath, pageFor(card, mode, index));
     await page.goto(`file://${htmlPath}`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     if (card.frame !== "iphone") {
@@ -729,7 +730,7 @@ for (const card of selected) {
       console.log(`${card.slug}-${mode} iphone ratio ${ratio.toFixed(4)}`);
     }
     const png = `${tmp}/${card.slug}-${mode}.png`;
-    await page.locator(".card").screenshot({ path: png, omitBackground: true });
+    await page.locator(".wrap").screenshot({ path: png, omitBackground: true });
     const webp = resolve(outDir, `${card.slug}-${mode}.webp`);
     const size = toWebp(png, webp);
     manifest[card.slug] = {

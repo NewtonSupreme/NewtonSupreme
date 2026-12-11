@@ -34,6 +34,13 @@ FONT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 MID = " · "
 W = 760
 
+# Verde exacto de la marca Rial: variable CSS --rial en somosrial.com.
+RIAL = "#ACE524"
+BLACK = "#0A0A0A"
+INK = "#000000"
+WHITE = "#FFFFFF"
+MIST = "#F5F5F7"
+
 MEDICORE_URL = "https://demo.medicore-app.workers.dev/"
 LINKEDIN_URL = "https://www.linkedin.com/in/leandromarquezdev"
 PORTFOLIO_URL = "https://leandro-marquez.netlify.app/"
@@ -80,6 +87,8 @@ BOLD = {
     "↗": 78,
 }
 
+# El modo oscuro se ve sobre #0d1117 y el claro sobre #ffffff.
+# Cada uno alterna negro puro y blanco puro. El verde solo pinta acentos.
 THEMES = {
     "dark": {
         "canvas": "#0A0A0A",
@@ -113,17 +122,15 @@ LANG_DARK = ["#ACE524", "#FFFFFF", "#C8C8C8", "#8A8A8A", "#5C5C5C", "#E8E8E8"]
 LANG_LIGHT = ["#ACE524", "#000000", "#3A3A3A", "#6E6E6E", "#A3A3A3", "#D4D4D4"]
 
 ACHIEVEMENTS = (
-    ("01", "Diplomado en IA", "Aplicada a la Ingeniería · 2026"),
-    ("02", "Fundador de NewApps", "Creador de MediCore"),
-    ("03", "Tres empresas de México", "De forma simultánea"),
-    ("04", "APIs bancarias en producción", "Bancamiga · BNC · Bancaribe"),
+    "Diplomado IA 2026",
+    "Fundador de NewApps",
+    "Creador de MediCore",
 )
 
 LAYERS = (
-    ("Producto", "TypeScript · React · Next.js · Flutter"),
-    ("Backend", "Node.js · NestJS · Python · FastAPI"),
-    ("Banca", ".NET · Bancamiga · BNC · Bancaribe"),
-    ("Inteligencia", "RAG · Agentes · Visión · PostgreSQL"),
+    ("Frontend", "TypeScript · React · Next.js · Flutter"),
+    ("Backend y banca", "Node.js · NestJS · Python · FastAPI · .NET · Bancamiga · BNC · Bancaribe"),
+    ("IA y datos", "RAG · Agentes · Visión · PostgreSQL"),
     ("Infraestructura", "Docker · Cloudflare · Supabase · Vercel"),
 )
 
@@ -166,6 +173,12 @@ STYLE = """<style><![CDATA[
 }
 ]]></style>"""
 
+SHADOW = (
+    '<filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">'
+    '<feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.38"/>'
+    "</filter>"
+)
+
 
 def esc(value: str) -> str:
     return (
@@ -191,6 +204,44 @@ def fit_size(content: str, max_width: float, size: int, weight: int = 400, minim
     if text_width(content, current, weight, tracking) > max_width + 0.8:
         ISSUES.append(f"no cabe [{content}] a {current}px en {max_width:.0f}px")
     return current
+
+
+def wrap_words(content: str, size: float, weight: int, max_width: float, tracking: float = 0) -> list[str]:
+    def wrap_spaces(text: str) -> list[str]:
+        words = text.split(" ")
+        lines: list[str] = []
+        current = ""
+        for word in words:
+            trial = word if not current else f"{current} {word}"
+            if not current or text_width(trial, size, weight, tracking) <= max_width:
+                current = trial
+            else:
+                lines.append(current)
+                current = word
+        if current:
+            lines.append(current)
+        return lines
+
+    if " · " not in content:
+        return wrap_spaces(content)
+    parts = content.split(" · ")
+    lines: list[str] = []
+    current = ""
+    for part in parts:
+        trial = part if not current else f"{current} · {part}"
+        if text_width(trial, size, weight, tracking) <= max_width:
+            current = trial
+            continue
+        if current:
+            lines.append(current)
+        if text_width(part, size, weight, tracking) <= max_width:
+            current = part
+        else:
+            lines.extend(wrap_spaces(part))
+            current = ""
+    if current:
+        lines.append(current)
+    return lines or [content]
 
 
 def fmt_int(value: int) -> str:
@@ -232,6 +283,14 @@ def text(tag: str, content: str, x: float, y: float, size: float, fill: str, wei
     )
 
 
+def rect(x: float, y: float, w: float, h: float, rx: float, fill: str, stroke: str | None = None, sw: float = 0, extra: str = "") -> str:
+    stroke_attr = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""
+    return (
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" '
+        f'fill="{fill}"{stroke_attr}{extra}/>'
+    )
+
+
 def document(width: int, height: int, title: str, desc: str, body: str, motion: bool = False) -> str:
     style = STYLE if motion else ""
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -239,6 +298,7 @@ def document(width: int, height: int, title: str, desc: str, body: str, motion: 
   <title>{esc(title)}</title>
   <desc>{esc(desc)}</desc>
   {style}
+  <defs>{SHADOW}</defs>
   {body}
 </svg>
 '''
@@ -313,31 +373,82 @@ def build_hero(theme: str) -> str:
     return document(width, height, "Leandro Márquez, ingeniero de sistemas", "Disponible para trabajo remoto. Ingeniero de Sistemas, mención IA, Summa Cum Laude, fundador de NewApps.", "\n".join(parts), motion=True)
 
 
-def racha_caption(data: dict) -> str:
-    longest = int(data["longest_streak"])
-    if longest <= 0:
+def green_pill(tag: str, label: str, x: float, y: float, size: int = 22, tracking: float = 1.1, box: tuple[float, float, float, float] | None = None) -> tuple[float, float, str]:
+    width = text_width(label, size, 800, tracking) + 36
+    height = size + 26
+    node = "\n".join(
+        [
+            rect(x, y, width, height, height / 2, RIAL),
+            text(tag, label, x + width / 2, y + height / 2, size, INK, 800, "middle", tracking, box=(x + 4, y, x + width - 4, y + height)),
+        ]
+    )
+    return width, height, node
+
+
+def chip_row(tag: str, items: list[tuple[str, str, str]], x: float, y: float, max_x: float, size: int = 26) -> tuple[list[str], float]:
+    gap = 10
+    height = size + 28
+    while size >= 20:
+        height = size + 28
+        cursor = x
+        fits = True
+        widths = []
+        for label, _fill, _color in items:
+            width = text_width(label, size, 800, -0.3) + 36
+            widths.append(width)
+            cursor += width + gap
+        if cursor - gap <= max_x + 1:
+            break
+        size -= 1
+    else:
+        fits = False
+    height = size + 28
+    cursor = x
+    nodes: list[str] = []
+    for (label, fill, color), width in zip(items, [text_width(label, size, 800, -0.3) + 36 for label, _, _ in items]):
+        nodes.append(rect(cursor, y, width, height, height / 2, fill))
+        nodes.append(
+            text(
+                tag,
+                label,
+                cursor + width / 2,
+                y + height / 2,
+                size,
+                color,
+                800,
+                "middle",
+                -0.3,
+                box=(cursor + 2, y, cursor + width - 2, y + height),
+            )
+        )
+        cursor += width + gap
+    if not fits:
+        ISSUES.append(f"{tag}: los chips no caben en {max_x - x:.0f}px")
+    return nodes, height
+
+
+def smooth_line(pts: list[tuple[float, float]]) -> str:
+    if len(pts) < 2:
         return ""
-    if longest == 1:
-        return "Máxima 1 día"
-    return f"Máxima {fmt_int(longest)} días"
+    parts = [f"M {pts[0][0]:.1f} {pts[0][1]:.1f}"]
+    for index in range(1, len(pts) - 1):
+        mx = (pts[index][0] + pts[index + 1][0]) / 2
+        my = (pts[index][1] + pts[index + 1][1]) / 2
+        parts.append(f"Q {pts[index][0]:.1f} {pts[index][1]:.1f} {mx:.1f} {my:.1f}")
+    parts.append(f"L {pts[-1][0]:.1f} {pts[-1][1]:.1f}")
+    return " ".join(parts)
 
 
-def estrellas(count: int) -> str:
-    if count == 1:
-        return "1 estrella recibida"
-    return f"{fmt_int(count)} estrellas recibidas"
-
-
-def sparkline(weeks: list[int], x: float, y: float, w: float, h: float, color: str) -> str:
+def sparkline(weeks: list[int], x: float, y: float, w: float, h: float) -> str:
     vals = list(weeks[-52:] if len(weeks) > 52 else weeks)
     if len(vals) < 2:
         vals = [0, 0]
     peak = max(vals) or 1
-    pts = []
     last = len(vals) - 1
+    pts = []
     for index, value in enumerate(vals):
         px = x + w * index / last
-        py = y + h - (h * value / peak)
+        py = y + 8 + (h - 16) * (1 - value / peak)
         pts.append((px, py))
     line = "M " + " L ".join(f"{px:.1f} {py:.1f}" for px, py in pts)
     area = f"{line} L {pts[-1][0]:.1f} {y + h:.1f} L {pts[0][0]:.1f} {y + h:.1f} Z"
@@ -352,6 +463,82 @@ def sparkline(weeks: list[int], x: float, y: float, w: float, h: float, color: s
             f'<path class="draw" d="{line}" fill="none" stroke="{color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{length:.1f}" stroke-dashoffset="{length:.1f}"/>',
             f'<circle class="pulse" cx="{end_x:.1f}" cy="{end_y:.1f}" r="5" fill="{color}"/>',
         ]
+    )
+
+
+def build_hero(theme: str) -> str:
+    t = theme_of(theme)
+    tag = f"hero-{theme}"
+    width = W
+    margin = 14
+    card_x = margin
+    card_w = width - margin * 2
+    left = card_x + 32
+    right = card_x + card_w - 32
+    box = (left - 2, 0, right + 2, 4000)
+    ink = t["hero_ink"]
+    bg = t["hero_bg"]
+
+    status = "DISPONIBLE · REMOTO"
+    status_size = fit_size(status, 430, 26, 800, 20, 1.4)
+    status_y = margin + 52
+    name_size = 86
+    name_y = advance(status_y, status_size, 28, name_size)
+    name2_y = name_y + 78
+    handle = "@NewtonSupreme"
+    handle_size = 34
+    handle_y = name2_y + 70
+    handle_w = text_width(handle, handle_size, 800) + 40
+    role = f"Ingeniero de Sistemas{MID}IA{MID}Full Stack"
+    role_size = fit_size(role, right - left, 32, 700, 24)
+    role_y = handle_y + 58
+    chip_y = role_y + 40
+    chips = [
+        ("Summa Cum Laude", RIAL, INK),
+        ("NewApps", ink, bg),
+        ("Venezuela", ink, bg),
+    ]
+    chip_nodes, chip_h = chip_row(tag, chips, left, chip_y, right, 26)
+    card_y = margin
+    card_h = (chip_y + chip_h + 32) - card_y
+    height = int(card_y + card_h + 22)
+
+    handle_node = []
+    if bg == BLACK:
+        handle_node.append(text(tag, handle, left, handle_y, handle_size, RIAL, 800, box=box))
+    else:
+        handle_node.append(rect(left, handle_y - 26, handle_w, 52, 26, BLACK))
+        handle_node.append(
+            text(tag, handle, left + handle_w / 2, handle_y, handle_size, RIAL, 800, "middle", box=(left + 8, handle_y - 26, left + handle_w - 8, handle_y + 26))
+        )
+
+    body = "\n".join(
+        [
+            f'<clipPath id="heroClip"><rect x="{card_x}" y="{card_y}" width="{card_w}" height="{card_h:.0f}" rx="36"/></clipPath>',
+            '<g filter="url(#shadow)">',
+            '<g clip-path="url(#heroClip)">',
+            rect(card_x, card_y, card_w, card_h, 36, bg),
+            f'<circle cx="{card_x + card_w - 6:.0f}" cy="{card_y + 8}" r="118" fill="{RIAL}"/>',
+            f'<circle class="pulse" cx="{left + 10:.0f}" cy="{status_y:.0f}" r="8" fill="{RIAL}"/>',
+            text(tag, status, left + 28, status_y, status_size, ink, 800, tracking=1.4, box=box),
+            text(tag, "Leandro", left, name_y, name_size, ink, 800, tracking=-3.2, box=box),
+            text(tag, "Márquez", left, name2_y, name_size, ink, 800, tracking=-3.2, box=box),
+            *handle_node,
+            text(tag, role, left, role_y, role_size, ink, 700, box=box),
+            *chip_nodes,
+            "</g>",
+            "</g>",
+            rect(card_x, card_y, card_w, card_h, 36, "none", t["hero_stroke"], 2.5),
+        ]
+    )
+    remember("hero", width, height)
+    return document(
+        width,
+        height,
+        "Leandro Márquez, ingeniero de sistemas",
+        "Disponible para trabajo remoto. Ingeniero de Sistemas, mención IA, Summa Cum Laude, fundador de NewApps.",
+        body,
+        motion=True,
     )
 
 
@@ -426,12 +613,11 @@ def build_profile(theme: str, data: dict) -> str:
     # Re-check is already done with a loose box. The final canvas must contain it.
     body = "\n".join([backdrop(theme, width, height, True), *chunks, close_frame(theme, width, height)])
     remember("profile", width, height)
-    del tight
     return document(
         width,
         height,
-        "Perfil y telemetría de Leandro Márquez",
-        "Ingeniero de Sistemas, diplomado en IA, NewApps, MediCore, tres empresas de México y APIs de Bancamiga, BNC y Bancaribe.",
+        "Perfil y actividad de Leandro Márquez",
+        "Ingeniero de Sistemas, diplomado en IA, NewApps, MediCore, tres empresas de México y bancos Bancamiga, BNC y Bancaribe.",
         body,
         motion=True,
     )
@@ -674,36 +860,36 @@ def build_closing(theme: str) -> str:
     return document(width, height, "Cierre", "NewApps, sistemas e inteligencia artificial, trabajo remoto.", body)
 
 
-def contact_icon(kind: str, color: str) -> str:
-    common = f'fill="none" stroke="{color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"'
-    if kind == "linkedin":
-        return (
-            f'<circle cx="6.4" cy="6.2" r="1.25" fill="{color}"/>'
-            f'<path {common} d="M6.4 10.4 V18.4 M11.2 18.4 V13.6 A2.5 2.5 0 0 1 16.2 13.6 V18.4 M11.2 10.6 V18.4"/>'
-        )
-    if kind == "portfolio":
-        return (
-            f'<rect {common} x="3.2" y="3.2" width="10" height="10" rx="1.6"/>'
-            f'<path {common} d="M10.2 13.2 L20 3.6 M15 3.6 H20 V8.6"/>'
-        )
-    return (
-        f'<rect {common} x="3" y="5.5" width="18" height="13" rx="1.8"/>'
-        f'<path {common} d="M4 7 L12 12.2 L20 7"/>'
-    )
-
-
 def build_contact(theme: str, kind: str) -> str:
     t = theme_of(theme)
     spec = {
-        "linkedin": ("LinkedIn", "leandromarquezdev", "linkedin", "LinkedIn de Leandro Márquez"),
-        "portfolio": ("Portafolio", "leandro-marquez.netlify.app", "portfolio", "Portafolio de Leandro Márquez"),
-        "email": ("Correo", "ytleandroguerra100yt@gmail.com", "mail", "Correo de Leandro Márquez"),
+        "linkedin": ("LinkedIn", "linkedin.com/in/leandromarquezdev", "LinkedIn de Leandro Márquez", False),
+        "portfolio": ("Portafolio", "leandro-marquez.netlify.app", "Portafolio de Leandro Márquez", True),
+        "email": ("Correo", "ytleandroguerra100yt@gmail.com", "Correo de Leandro Márquez", False),
     }[kind]
-    title, subtitle, icon, desc = spec
+    title, subtitle, desc, primary = spec
     tag = f"contact-{kind}-{theme}"
-    width, height = W, 132
-    box = (20, 12, width - 20, height - 12)
-    sub_size = fit_size(subtitle, 520, 24, 400, 18)
+    width, height = W, 148
+    margin = 14
+    card_x = margin
+    card_w = width - margin * 2
+    card_h = height - margin - 18
+    card_y = margin
+    if primary:
+        bg, ink, stroke = RIAL, INK, INK
+    else:
+        bg, ink, stroke = t["secondary_bg"], t["secondary_ink"], t["secondary_stroke"]
+    left = card_x + 32
+    right = card_x + card_w - 28
+    text_x = left
+    mark = ""
+    if not primary:
+        mark = f'<circle cx="{left + 8:.1f}" cy="{card_y + 58:.1f}" r="8" fill="{RIAL}"/>'
+        text_x = left + 28
+    sub_size = fit_size(subtitle, right - text_x - 56, 22, 700, 16)
+    title_y = card_y + 46
+    sub_y = card_y + 86
+    box = (text_x, card_y + 8, right, card_y + card_h - 8)
     body = "\n".join(
         [
             backdrop(theme, width, height, False),
@@ -786,8 +972,8 @@ def build_readme(manifest: dict) -> str:
 
     contacts = []
     for kind, url, alt in (
-        ("linkedin", LINKEDIN_URL, "LinkedIn de Leandro Márquez"),
         ("portfolio", PORTFOLIO_URL, "Portafolio de Leandro Márquez"),
+        ("linkedin", LINKEDIN_URL, "LinkedIn de Leandro Márquez"),
         ("email", EMAIL_URL, "Correo de Leandro Márquez"),
     ):
         card = picture(f"./assets/contact/{kind}-dark.svg", f"./assets/contact/{kind}-light.svg", alt)
@@ -1087,6 +1273,12 @@ def validate_svg(path: Path, content: str) -> None:
         raise SystemExit(f"URL externa dentro de {path}")
     if re.search(r"\bSenior\b|Semi-Senior|Semi Senior|Claude Code|culminando|graduating|pendiente de título", content, re.IGNORECASE):
         raise SystemExit(f"Frase no permitida en {path}")
+    lowered = content.lower()
+    for token in ("#f2fbf7", "#047857", "#4ade80", "#34d399", "#059669", "#10b981", "#6ee7b7", "#d1fae5", "#050a08"):
+        if token in lowered:
+            raise SystemExit(f"Color fuera de la paleta ({token}) en {path}")
+    if "#ace524" not in lowered:
+        raise SystemExit(f"Falta el verde Rial #ACE524 en {path}")
 
 
 def write(path: Path, content: str) -> None:
@@ -1145,7 +1337,7 @@ def write_readme(manifest: dict) -> None:
     for slug, item in manifest.items():
         if item["href"] not in content:
             raise SystemExit(f"README sin {slug}")
-        if "aa" == slug:
+        if slug == "aa" or "NewtonSupreme/aa" in content:
             raise SystemExit("El repo vacío aa no debe aparecer")
     path = ROOT / "README.md"
     path.write_text(content, encoding="utf-8")
