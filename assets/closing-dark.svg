@@ -1,8 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="846" height="42" viewBox="0 0 846 42" role="img" aria-label="Cierre" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="148" viewBox="0 0 760 148" role="img" aria-label="Cierre" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title>Cierre</title>
-  <desc>NewApps · Sistemas e inteligencia artificial · Trabajo remoto</desc>
+  <desc>NewApps, sistemas e inteligencia artificial, trabajo remoto.</desc>
   
-  <path d="M160 8 H686" fill="none" stroke="#1f2937"/>
-<text x="423.0" y="26.0" fill="#94a3b8" font-size="12" font-weight="400" text-anchor="middle" dominant-baseline="central">NewApps · Sistemas e inteligencia artificial · Trabajo remoto</text>
+  <defs>
+    <clipPath id="frame"><rect width="760" height="148" rx="28"/></clipPath>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 H 0 V 32" fill="none" stroke="#4ade80" stroke-opacity="0.18" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1c16"/>
+      <stop offset="1" stop-color="#050a08"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
+      <stop offset="0" stop-color="#4ade80" stop-opacity="0.4"/>
+      <stop offset="72%" stop-color="#4ade80" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.26"/>
+      <stop offset="70%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4ade80" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="760" height="148" fill="url(#wash)"/>
+    <rect width="760" height="148" fill="url(#grid)" opacity="0.45"/>
+    <ellipse cx="638" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
+    <ellipse cx="30" cy="138" rx="240" ry="130" fill="url(#glowB)"/>
+    <rect width="760" height="110" fill="url(#sheen)"/>
+<text x="380.0" y="48.0" fill="#4ade80" font-size="36" font-weight="700" text-anchor="middle" dominant-baseline="central">NewApps</text>
+<text x="380.0" y="92.0" fill="#f4fbf7" font-size="28" font-weight="700" text-anchor="middle" dominant-baseline="central">Sistemas e inteligencia artificial</text>
+<text x="380.0" y="124.0" fill="#c9ebdc" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="central">Trabajo remoto</text>
+</g><rect x="1" y="1" width="758" height="146" rx="27" fill="none" stroke="#1c4a38" stroke-width="1.5"/>
 </svg>

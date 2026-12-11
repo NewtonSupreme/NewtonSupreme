@@ -1,0 +1,44 @@
+{
+  "medicore": {
+    "href": "https://demo.medicore-app.workers.dev/",
+    "alt": "MediCore, SaaS clínico de NewApps con agenda, facturación y conciliación bancaria",
+    "width": 760,
+    "height": 906
+  },
+  "fundora": {
+    "href": "https://github.com/NewtonSupreme/fundora",
+    "alt": "Fundora, cuotas sin interés en Cardano con líneas de crédito y wallet",
+    "width": 760,
+    "height": 906
+  },
+  "lycos": {
+    "href": "https://github.com/NewtonSupreme/lycos-team-whatsapp-bot",
+    "alt": "Lycos Team Bot, chat de WhatsApp para citas del taller automotriz",
+    "width": 760,
+    "height": 906
+  },
+  "reconocimiento": {
+    "href": "https://github.com/NewtonSupreme/Reconocimiento-Facial",
+    "alt": "Reconocimiento facial con recuadro de detección sobre una persona",
+    "width": 760,
+    "height": 906
+  },
+  "smarttech": {
+    "href": "https://github.com/NewtonSupreme/SmartTech-Panel",
+    "alt": "SmartTech Panel, tablero administrativo de productos e inventario",
+    "width": 760,
+    "height": 906
+  },
+  "portafolio": {
+    "href": "https://leandro-marquez.netlify.app/",
+    "alt": "Portafolio V2 de Leandro Márquez, sitio personal en producción",
+    "width": 760,
+    "height": 906
+  },
+  "scraper": {
+    "href": "https://github.com/NewtonSupreme/Web-Scraper-Python",
+    "alt": "Web Scraper en Python con tabla de libros, precios y exportación a CSV",
+    "width": 760,
+    "height": 906
+  }
+}
