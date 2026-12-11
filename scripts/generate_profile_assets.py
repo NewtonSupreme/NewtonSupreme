@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Sistema visual del perfil de NewtonSupreme.
 
-SVG a 760 px, paleta esmeralda, tipografía grande para móvil.
+SVG a 760 px, paleta Rial (#ACE524), negro y blanco.
 Las métricas salen de la API de GitHub. Si un campo falla, se conserva
 la última instantánea real. Las tarjetas de proyectos son WebP en
 assets/showcases/ y no se regeneran en este script.
+
+Los <img> del README no llevan height: el WebView de GitHub en Android
+conserva esa altura cuando el ancho se reduce y abre un hueco blanco.
 """
 
 from __future__ import annotations
@@ -19,6 +22,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from pathlib import Path
+
+import marks
 
 USER = os.environ.get("GH_USER", "NewtonSupreme")
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,41 +82,35 @@ BOLD = {
 
 THEMES = {
     "dark": {
-        "canvas": "#050a08",
-        "wash_top": "#0c1c16",
-        "card": "#0a1410",
-        "inset": "#07110d",
-        "text": "#f4fbf7",
-        "muted": "#c9ebdc",
-        "line": "#1c4a38",
-        "accent": "#4ade80",
-        "accent_deep": "#34d399",
-        "soft": "#a7f3d0",
-        "on_accent": "#052e22",
-        "glow": 0.40,
-        "sheen": 0.07,
-        "track": "#143028",
+        "canvas": "#0A0A0A",
+        "card": "#000000",
+        "inset": "#141414",
+        "text": "#FFFFFF",
+        "muted": "#C8C8C8",
+        "line": "#2A2A2A",
+        "border": "#3A3A3A",
+        "accent": "#ACE524",
+        "lime": "#ACE524",
+        "on_accent": "#000000",
+        "track": "#1C1C1C",
     },
     "light": {
-        "canvas": "#ffffff",
-        "wash_top": "#f2fbf7",
-        "card": "#f3fbf7",
-        "inset": "#ffffff",
-        "text": "#052e22",
-        "muted": "#1a4f3e",
-        "line": "#b7e7d4",
-        "accent": "#047857",
-        "accent_deep": "#059669",
-        "soft": "#047857",
-        "on_accent": "#ffffff",
-        "glow": 0.20,
-        "sheen": 0.55,
-        "track": "#d7f3e6",
+        "canvas": "#FFFFFF",
+        "card": "#FFFFFF",
+        "inset": "#F4F4F4",
+        "text": "#000000",
+        "muted": "#3A3A3A",
+        "line": "#000000",
+        "border": "#000000",
+        "accent": "#000000",
+        "lime": "#ACE524",
+        "on_accent": "#000000",
+        "track": "#F0F0F0",
     },
 }
 
-LANG_DARK = ["#4ade80", "#34d399", "#22c55e", "#6ee7b7", "#10b981", "#059669"]
-LANG_LIGHT = ["#047857", "#059669", "#0f766e", "#166534", "#10b981", "#065f46"]
+LANG_DARK = ["#ACE524", "#FFFFFF", "#C8C8C8", "#8A8A8A", "#5C5C5C", "#E8E8E8"]
+LANG_LIGHT = ["#ACE524", "#000000", "#3A3A3A", "#6E6E6E", "#A3A3A3", "#D4D4D4"]
 
 ACHIEVEMENTS = (
     ("01", "Diplomado en IA", "Aplicada a la Ingeniería · 2026"),
@@ -146,21 +145,24 @@ FALLBACK = {
         "PLpgSQL": 122930, "Shell": 20445, "Just": 7776, "Aiken": 9296,
     },
     "repos": {},
+    "private_repos": 21,
+    "contributions_span": 1295,
+    "achievements": ["yolo"],
 }
 
 STYLE = """<style><![CDATA[
-.driftA, .driftB { transform-box: fill-box; transform-origin: center; }
-.driftA { animation: driftA 18s ease-in-out infinite; }
-.driftB { animation: driftB 22s ease-in-out infinite; }
 .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.ring { animation: ring 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes driftA { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(18px, 12px); } }
-@keyframes driftB { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-14px, 8px); } }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-@keyframes ring { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
+.sheen { animation: sheen 5.6s ease-in-out infinite; }
+.draw { animation: draw 2.6s cubic-bezier(.22,.8,.3,1) forwards; }
+.bar { transform-box: fill-box; transform-origin: left center; animation: bar 1.15s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes sheen { from { transform: translateX(0); } to { transform: translateX(920px); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bar { from { transform: scaleX(0.05); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .driftA, .driftB, .pulse, .ring { animation: none; }
-  .ring, .motion { opacity: 0; }
+  .pulse, .sheen, .draw, .bar { animation: none; }
+  .draw { stroke-dashoffset: 0; }
+  .sheen { opacity: 0; }
 }
 ]]></style>"""
 
@@ -233,7 +235,7 @@ def text(tag: str, content: str, x: float, y: float, size: float, fill: str, wei
 def document(width: int, height: int, title: str, desc: str, body: str, motion: bool = False) -> str:
     style = STYLE if motion else ""
     return f'''<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(title)}" font-family="{FONT}">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{esc(title)}" font-family="{FONT}">
   <title>{esc(title)}</title>
   <desc>{esc(desc)}</desc>
   {style}
@@ -244,48 +246,26 @@ def document(width: int, height: int, title: str, desc: str, body: str, motion: 
 
 def backdrop(theme: str, width: int, height: int, animate: bool) -> str:
     t = theme_of(theme)
-    drift_a = ' class="driftA"' if animate else ""
-    drift_b = ' class="driftB"' if animate else ""
+    sheen = '<rect class="sheen" x="-150" y="0" width="110" height="6" fill="#FFFFFF" opacity="0.72"/>' if animate else ""
     return f'''<defs>
-    <clipPath id="frame"><rect width="{width}" height="{height}" rx="28"/></clipPath>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 H 0 V 32" fill="none" stroke="{t["accent"]}" stroke-opacity="0.18" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{t["wash_top"]}"/>
-      <stop offset="1" stop-color="{t["canvas"]}"/>
-    </linearGradient>
-    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
-      <stop offset="0" stop-color="{t["accent"]}" stop-opacity="{t["glow"]}"/>
-      <stop offset="72%" stop-color="{t["accent"]}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
-      <stop offset="0" stop-color="{t["accent_deep"]}" stop-opacity="{t["glow"] * 0.65}"/>
-      <stop offset="70%" stop-color="{t["accent_deep"]}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="{t["sheen"]}"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
+    <clipPath id="frame"><rect width="{width}" height="{height}" rx="26"/></clipPath>
     <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="{t["accent"]}" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="{t["accent"]}" stop-opacity="0"/>
+      <stop offset="0" stop-color="{t["lime"]}" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="{t["lime"]}" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="{width}" height="{height}" fill="url(#wash)"/>
-    <rect width="{width}" height="{height}" fill="url(#grid)" opacity="0.45"/>
-    <ellipse{drift_a} cx="{width * 0.84:.0f}" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
-    <ellipse{drift_b} cx="30" cy="{height - 10}" rx="240" ry="130" fill="url(#glowB)"/>
-    <rect width="{width}" height="110" fill="url(#sheen)"/>'''
+    <rect width="{width}" height="{height}" fill="{t["canvas"]}"/>
+    <rect width="{width}" height="6" fill="{t["lime"]}"/>
+    {sheen}'''
 
 
 def close_frame(theme: str, width: int, height: int) -> str:
     t = theme_of(theme)
     return (
         "</g>"
-        f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="27" fill="none" '
-        f'stroke="{t["line"]}" stroke-width="1.5"/>'
+        f'<rect x="1.25" y="1.25" width="{width - 2.5}" height="{height - 2.5}" rx="25" fill="none" '
+        f'stroke="{t["border"]}" stroke-width="2.5"/>'
     )
 
 
@@ -296,36 +276,37 @@ def remember(key: str, width: int, height: int) -> None:
 def build_hero(theme: str) -> str:
     t = theme_of(theme)
     tag = f"hero-{theme}"
-    width, height = W, 492
-    box = (16, 8, width - 16, height - 12)
+    width = W
     badge = "DISPONIBLE PARA TRABAJO REMOTO"
-    badge_size = fit_size(badge, 620, 26, 700, 22, 0.35)
-    badge_w = 26 + text_width(badge, badge_size, 700, 0.35) + 20
+    badge_size = fit_size(badge, 620, 20, 700, 16, 0.7)
+    badge_x, badge_y, badge_h = 32, 26, 46
+    text_x = 76
+    badge_w = (text_x - badge_x) + text_width(badge, badge_size, 700, 0.7) + 20
     name = "Leandro Márquez"
-    name_size = fit_size(name, 680, 66, 700, 52, -0.6)
+    name_size = fit_size(name, width - 72, 62, 700, 46, -1.1)
     role = f"Ingeniero de Sistemas{MID}IA{MID}Full Stack"
-    role_size = fit_size(role, 680, 30, 400, 24)
-    line_a = "Summa Cum Laude"
+    role_size = fit_size(role, width - 72, 26, 400, 20)
     line_b = f"Fundador de NewApps{MID}Venezuela"
-    line_b_size = fit_size(line_b, 680, 28, 400, 22)
+    line_b_size = fit_size(line_b, width - 72, 24, 400, 18)
+    name_y = 148
+    handle_y = 206
+    role_y = 250
+    summa_y = 318
+    line_y = 362
+    height = 404
+    box = (20, 14, width - 20, height - 14)
+    handle_fill = t["lime"] if theme == "dark" else t["text"]
     parts = [
         backdrop(theme, width, height, True),
-        f'<rect x="40" y="32" width="{badge_w:.1f}" height="52" rx="26" fill="{t["inset"]}" stroke="{t["accent"]}" stroke-opacity="0.55"/>',
-        f'<circle class="ring" cx="66" cy="58" r="8" fill="none" stroke="{t["accent"]}" stroke-width="1.5"/>',
-        f'<circle class="pulse" cx="66" cy="58" r="6" fill="{t["accent"]}"/>',
-        text(tag, badge, 84, 58, badge_size, t["text"], 700, tracking=0.35, box=box),
-        f'<rect x="40" y="108" width="64" height="5" rx="2.5" fill="{t["accent"]}"/>',
-        text(tag, name, 40, 172, name_size, t["text"], 700, tracking=-0.6, box=box),
-        text(tag, "@NewtonSupreme", 40, 230, 30, t["accent"], 700, box=box),
-        text(tag, role, 40, 278, role_size, t["muted"], 400, box=box),
-        f'<path d="M40 318 H{width - 40}" fill="none" stroke="{t["line"]}" stroke-width="1.5"/>',
-        text(tag, line_a, 40, 364, 32, t["accent"], 700, box=box),
-        text(tag, line_b, 40, 412, line_b_size, t["muted"], 400, box=box),
-        '<g class="motion">',
-        '<path id="orbit" d="M724 430 m -26 0 a 26 26 0 1 1 52 0 a 26 26 0 1 1 -52 0" fill="none"/>',
-        f'<circle r="4" fill="{t["accent"]}"><animateMotion dur="16s" repeatCount="indefinite"><mpath href="#orbit" xlink:href="#orbit"/></animateMotion></circle>',
-        "</g>",
-        f'<circle cx="724" cy="430" r="26" fill="none" stroke="{t["accent"]}" stroke-opacity="0.45" stroke-width="1.5"/>',
+        f'<rect x="{badge_x}" y="{badge_y}" width="{badge_w:.1f}" height="{badge_h}" rx="23" fill="{t["lime"]}"/>',
+        f'<circle class="pulse" cx="56" cy="{badge_y + badge_h / 2:.1f}" r="5.5" fill="#000000"/>',
+        text(tag, badge, text_x, badge_y + badge_h / 2, badge_size, "#000000", 700, tracking=0.7, box=box),
+        text(tag, name, 32, name_y, name_size, t["text"], 700, tracking=-1.1, box=box),
+        text(tag, "@NewtonSupreme", 32, handle_y, 26, handle_fill, 700, box=box),
+        text(tag, role, 32, role_y, role_size, t["muted"], 400, box=box),
+        f'<rect x="32" y="282" width="64" height="6" rx="3" fill="{t["lime"]}"/>',
+        text(tag, "Summa Cum Laude", 32, summa_y, 30, t["text"], 700, box=box),
+        text(tag, line_b, 32, line_y, line_b_size, t["muted"], 400, box=box),
         close_frame(theme, width, height),
     ]
     remember("hero", width, height)
@@ -360,11 +341,15 @@ def sparkline(weeks: list[int], x: float, y: float, w: float, h: float, color: s
         pts.append((px, py))
     line = "M " + " L ".join(f"{px:.1f} {py:.1f}" for px, py in pts)
     area = f"{line} L {pts[-1][0]:.1f} {y + h:.1f} L {pts[0][0]:.1f} {y + h:.1f} Z"
+    length = 0.0
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        length += ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+    length = max(length, 1.0)
     end_x, end_y = pts[-1]
     return "\n".join(
         [
             f'<path d="{area}" fill="url(#sparkFill)"/>',
-            f'<path d="{line}" fill="none" stroke="{color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>',
+            f'<path class="draw" d="{line}" fill="none" stroke="{color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{length:.1f}" stroke-dashoffset="{length:.1f}"/>',
             f'<circle class="pulse" cx="{end_x:.1f}" cy="{end_y:.1f}" r="5" fill="{color}"/>',
         ]
     )
@@ -377,7 +362,7 @@ def build_profile(theme: str, data: dict) -> str:
     box_pad = 20
     y = 36
     chunks: list[str] = []
-    chunks.append(f'<circle class="pulse" cx="52" cy="{y + 16}" r="7" fill="{t["accent"]}"/>')
+    chunks.append(f'<circle class="pulse" cx="52" cy="{y + 16}" r="7" fill="{t["lime"]}"/>')
     chunks.append(text(tag, "EN VIVO", 70, y + 16, 24, t["accent"], 700, tracking=0.8, box=(0, 0, width, 4000)))
     y = 108
     chunks.append(text(tag, "Perfil", 36, y, 48, t["text"], 700, box=(0, 0, width, 4000)))
@@ -387,41 +372,51 @@ def build_profile(theme: str, data: dict) -> str:
     chunks.append(text(tag, f"Mención IA{MID}Summa Cum Laude", 36, y, 28, t["accent"], 700, box=(0, 0, width, 4000)))
     y = 256
     for num, title, subtitle in ACHIEVEMENTS:
-        chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="108" rx="20" fill="{t["card"]}" stroke="{t["line"]}"/>')
-        chunks.append(f'<rect x="28" y="{y}" width="6" height="108" rx="3" fill="{t["accent"]}"/>')
-        chunks.append(text(tag, num, 56, y + 54, 28, t["accent"], 700, box=(40, y, 120, y + 108)))
-        title_size = fit_size(title, 560, 30, 700, 24)
-        chunks.append(text(tag, title, 128, y + 38, title_size, t["text"], 700, box=(120, y + 8, width - 28, y + 70)))
-        sub_size = fit_size(subtitle, 560, 24, 400, 20)
-        chunks.append(text(tag, subtitle, 128, y + 74, sub_size, t["muted"], 400, box=(120, y + 48, width - 28, y + 102)))
-        y += 122
-    y += 8
-    chunks.append(f'<circle class="pulse" cx="48" cy="{y + 8}" r="6" fill="{t["accent"]}"/>')
-    chunks.append(text(tag, "Telemetría", 66, y + 8, 36, t["text"], 700, box=(0, 0, width, 4000)))
-    y += 40
+        chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="108" rx="20" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+        chunks.append(f'<rect x="48" y="{y + 30}" width="56" height="48" rx="14" fill="{t["lime"]}"/>')
+        chunks.append(text(tag, num, 76, y + 54, 22, "#000000", 700, "middle", box=(48, y + 30, 104, y + 78)))
+        title_size = fit_size(title, 540, 28, 700, 22)
+        chunks.append(text(tag, title, 124, y + 40, title_size, t["text"], 700, box=(116, y + 12, width - 36, y + 64)))
+        sub_size = fit_size(subtitle, 540, 22, 400, 18)
+        chunks.append(text(tag, subtitle, 124, y + 74, sub_size, t["muted"], 400, box=(116, y + 52, width - 36, y + 100)))
+        y += 120
+    y += 10
+    chunks.append(f'<circle class="pulse" cx="48" cy="{y + 8}" r="6" fill="{t["lime"]}"/>')
+    chunks.append(text(tag, "En vivo", 66, y + 8, 36, t["text"], 700, box=(0, 0, width, 4000)))
+    y += 44
+    def dias(count: int) -> str:
+        return "día" if int(count) == 1 else "días"
+
+    span = int(data.get("contributions_span") or data["total_contributions"])
+    private = int(data.get("private_repos") or 21)
     metrics = [
-        (fmt_int(data["commits_year"]), "Commits del año", ""),
-        (fmt_int(data["total_contributions"]), "Contribuciones", ""),
-        (fmt_int(data["current_streak"]), "Racha actual", racha_caption(data)),
-        (fmt_int(data["public_repos"]), "Repos públicos", ""),
+        (fmt_int(data["commits_year"]), "Commits", "último año"),
+        (fmt_int(span), "Contribuciones", "mayo 2024 · presente"),
+        (fmt_int(data["longest_streak"]), "Racha máxima", dias(data["longest_streak"])),
+        (fmt_int(data["current_streak"]), "Racha actual", dias(data["current_streak"])),
+        (fmt_int(data["public_repos"]), "Públicos", "repositorios"),
+        (fmt_int(private), "Privados", "repositorios"),
     ]
-    cell_w = (width - 28 * 2 - 16) / 2
-    cell_h = 168
+    cell_w = (width - 28 * 2 - 14) / 2
+    cell_h = 150
+    gap = 14
     for index, (value, label, caption) in enumerate(metrics):
         col = index % 2
         row = index // 2
-        x = 28 + col * (cell_w + 16)
-        cy = y + row * (cell_h + 16)
-        chunks.append(f'<rect x="{x:.1f}" y="{cy}" width="{cell_w:.1f}" height="{cell_h}" rx="22" fill="{t["card"]}" stroke="{t["line"]}"/>')
-        chunks.append(f'<rect x="{x + 22:.1f}" y="{cy + 22}" width="36" height="5" rx="2.5" fill="{t["accent"]}"/>')
-        chunks.append(text(tag, value, x + 22, cy + 78, 52, t["accent"], 700, box=(x + 12, cy + 40, x + cell_w - 12, cy + 110)))
-        chunks.append(text(tag, label, x + 22, cy + 118, 24, t["text"], 700, box=(x + 12, cy + 96, x + cell_w - 12, cy + 140)))
-        if caption:
-            chunks.append(text(tag, caption, x + 22, cy + 146, 20, t["muted"], 400, box=(x + 12, cy + 130, x + cell_w - 12, cy + 164)))
-    y += 2 * (cell_h + 16) + 8
-    chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="168" rx="22" fill="{t["card"]}" stroke="{t["line"]}"/>')
+        x = 28 + col * (cell_w + gap)
+        cy = y + row * (cell_h + gap)
+        chunks.append(f'<rect x="{x:.1f}" y="{cy}" width="{cell_w:.1f}" height="{cell_h}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+        chunks.append(f'<rect x="{x + 20:.1f}" y="{cy + 18}" width="36" height="5" rx="2.5" fill="{t["lime"]}"/>')
+        value_size = fit_size(value, cell_w - 44, 46, 700, 32)
+        chunks.append(text(tag, value, x + 20, cy + 64, value_size, t["accent"], 700, box=(x + 12, cy + 20, x + cell_w - 12, cy + 96)))
+        chunks.append(text(tag, label, x + 20, cy + 104, 22, t["text"], 700, box=(x + 12, cy + 86, x + cell_w - 12, cy + 122)))
+        cap_size = fit_size(caption, cell_w - 44, 18, 400, 14)
+        chunks.append(text(tag, caption, x + 20, cy + 128, cap_size, t["muted"], 400, box=(x + 12, cy + 112, x + cell_w - 12, cy + 146)))
+    rows = (len(metrics) + 1) // 2
+    y += rows * (cell_h + gap) + 8
+    chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="168" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
     chunks.append(text(tag, "Actividad semanal", 52, y + 32, 24, t["text"], 700, box=(40, y + 8, width - 40, y + 52)))
-    chunks.append(sparkline(data["weekly"], 52, y + 52, width - 104, 78, t["accent"]))
+    chunks.append(sparkline(data["weekly"], 52, y + 52, width - 104, 78, t["lime"]))
     y += 184
     star_line = estrellas(int(data["stars"]))
     chunks.append(f'<circle cx="44" cy="{y + 4}" r="6" fill="{t["accent"]}"/>')
@@ -454,58 +449,198 @@ def language_parts(raw: dict[str, int]) -> list[tuple[str, int]]:
     return top
 
 
+SPECIALTIES = (
+    ("FRONTEND", (
+        ("typescript", "TypeScript"),
+        ("javascript", "JavaScript"),
+        ("html", "HTML5"),
+        ("css", "CSS3"),
+        ("react", "React"),
+        ("next", "Next.js"),
+    )),
+    ("BACKEND Y APIS", (
+        ("node", "Node.js"),
+        ("nestjs", "NestJS"),
+        ("fastapi", "FastAPI"),
+        ("dotnet", "C# · .NET"),
+    )),
+    ("IA Y DATOS", (
+        ("python", "Python"),
+        ("postgres", "SQL · PostgreSQL"),
+    )),
+    ("INFRA Y CLOUD", (
+        ("docker", "Docker"),
+        ("cloudflare", "Cloudflare"),
+        ("supabase", "Supabase"),
+    )),
+)
+
+AGENTS = (
+    ("claude", "Claude"),
+    ("codex", "Codex"),
+    ("grok", "Grok Bot"),
+    ("antigravity", "Antigravity"),
+    ("gemini", "Gemini"),
+)
+
+ACHIEVEMENT_COPY = {
+    "yolo": ("YOLO", "Pull request fusionado sin revisión"),
+    "pull-shark": ("Pull Shark", "Pull requests fusionados"),
+    "galaxy-brain": ("Galaxy Brain", "Respuestas aceptadas"),
+    "pair-extraordinaire": ("Pair Extraordinaire", "Commits en coautoría"),
+    "starstruck": ("Starstruck", "Estrellas en repositorios"),
+    "quickdraw": ("Quickdraw", "Issue cerrado en minutos"),
+    "arctic-code-vault-contributor": ("Arctic Code Vault", "Código archivado en 2020"),
+    "public-sponsor": ("Sponsor público", "Patrocinio público"),
+}
+
+
+def lime_pill(tag: str, label: str, x: float, y: float, theme: dict) -> tuple[str, float]:
+    size = 16
+    width = text_width(label, size, 700, 0.9) + 28
+    body = "\n".join(
+        [
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{width:.1f}" height="30" rx="15" fill="{theme["lime"]}"/>',
+            text(tag, label, x + 14, y + 15, size, "#000000", 700, tracking=0.9, box=(x, y, x + width, y + 30)),
+        ]
+    )
+    return body, width
+
+
 def build_stack(theme: str, data: dict) -> str:
     t = theme_of(theme)
     tag = f"stack-{theme}"
     width = W
     chunks: list[str] = []
-    chunks.append(text(tag, "Stack", 36, 58, 48, t["text"], 700, box=(0, 0, width, 4000)))
-    chunks.append(text(tag, "Arquitectura por capas", 36, 108, 28, t["accent"], 700, box=(0, 0, width, 4000)))
-    y = 140
-    for label, value in LAYERS:
-        chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="96" rx="18" fill="{t["card"]}" stroke="{t["line"]}"/>')
-        chunks.append(text(tag, label, 48, y + 32, 22, t["accent"], 700, box=(40, y + 8, width - 40, y + 50)))
-        value_size = fit_size(value, width - 100, 26, 700, 20)
-        chunks.append(text(tag, value, 48, y + 66, value_size, t["text"], 700, box=(40, y + 44, width - 40, y + 90)))
-        y += 108
-    y += 12
-    chunks.append(text(tag, "Lenguajes", 36, y + 20, 40, t["text"], 700, box=(0, 0, width, 4000)))
-    y += 48
-    chunks.append(text(tag, "Por bytes en los repositorios públicos.", 36, y + 8, 24, t["muted"], 400, box=(0, 0, width, 4000)))
-    y += 36
+    pill, _ = lime_pill(tag, "STACK", 32, 26, t)
+    chunks.append(pill)
+    chunks.append(text(tag, "Especialidades", 32, 96, 44, t["text"], 700, box=(20, 60, width - 20, 130)))
+    y = 128
+    tile_w = (width - 28 * 2 - 14) / 2
+    tile_h = 104
+    for section, items in SPECIALTIES:
+        pill, _ = lime_pill(tag, section, 32, y, t)
+        chunks.append(pill)
+        y += 42
+        for index, (glyph, label) in enumerate(items):
+            col = index % 2
+            row = index // 2
+            x = 28 + col * (tile_w + 14)
+            cy = y + row * (tile_h + 12)
+            chunks.append(f'<rect x="{x:.1f}" y="{cy:.1f}" width="{tile_w:.1f}" height="{tile_h}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+            chunks.append(marks.plate(glyph, x + 16, cy + 20, 64))
+            label_size = fit_size(label, tile_w - 112, 24, 700, 16)
+            chunks.append(text(tag, label, x + 96, cy + 52, label_size, t["text"], 700, box=(x + 92, cy + 16, x + tile_w - 12, cy + tile_h - 12)))
+        rows = (len(items) + 1) // 2
+        y += rows * (tile_h + 12) + 8
+    chunks.append(text(tag, "Lenguajes", 32, y + 28, 36, t["text"], 700, box=(20, y, width - 20, y + 56)))
+    y += 52
+    chunks.append(text(tag, "Bytes en los repositorios públicos.", 32, y + 8, 22, t["muted"], 400, box=(20, y - 12, width - 20, y + 28)))
+    y += 32
     parts = language_parts(data["languages"])
     total = sum(size for _, size in parts) or 1
     palette = LANG_DARK if theme == "dark" else LANG_LIGHT
-    bar_x = 36
-    bar_w = width - 72
+    bar_x = 32
+    bar_w = width - 64
     for index, (name, size) in enumerate(parts):
         color = palette[index % len(palette)]
         pct = fmt_pct(100 * size / total)
-        chunks.append(f'<rect x="36" y="{y + 6}" width="16" height="16" rx="4" fill="{color}"/>')
-        chunks.append(text(tag, name, 64, y + 14, 26, t["text"], 700, box=(48, y - 12, width - 130, y + 42)))
-        chunks.append(text(tag, pct, width - 36, y + 14, 26, t["accent"], 700, "end", box=(width - 190, y - 12, width - 12, y + 42)))
-        y += 40
+        chunks.append(f'<rect x="32" y="{y + 4}" width="14" height="14" rx="4" fill="{color}"/>')
+        chunks.append(text(tag, name, 56, y + 11, 22, t["text"], 700, box=(48, y - 10, width - 140, y + 32)))
+        chunks.append(text(tag, pct, width - 32, y + 11, 22, t["accent"], 700, "end", box=(width - 180, y - 10, width - 16, y + 32)))
+        y += 34
         ratio = size / total
-        chunks.append(f'<rect x="{bar_x}" y="{y}" width="{bar_w}" height="14" rx="7" fill="{t["track"]}"/>')
-        chunks.append(f'<rect x="{bar_x}" y="{y}" width="{max(bar_w * ratio, 14):.1f}" height="14" rx="7" fill="{color}"/>')
-        y += 36
-    height = y + 28
-    body = "\n".join([backdrop(theme, width, height, False), *chunks, close_frame(theme, width, height)])
+        chunks.append(f'<rect x="{bar_x}" y="{y}" width="{bar_w}" height="12" rx="6" fill="{t["track"]}"/>')
+        chunks.append(
+            f'<rect class="bar" x="{bar_x}" y="{y}" width="{max(bar_w * ratio, 12):.1f}" height="12" rx="6" fill="{color}"/>'
+        )
+        y += 28
+    height = y + 24
+    body = "\n".join([backdrop(theme, width, height, True), *chunks, close_frame(theme, width, height)])
     remember("stack", width, height)
-    return document(width, height, "Stack y lenguajes", "Arquitectura por capas y distribución real de lenguajes.", body)
+    return document(
+        width,
+        height,
+        "Stack y especialidades",
+        "TypeScript, JavaScript, Python, C#, HTML5, CSS3, SQL, React, Next.js, Node.js, NestJS, FastAPI, Docker, Cloudflare y Supabase.",
+        body,
+        motion=True,
+    )
+
+
+def build_agents(theme: str) -> str:
+    t = theme_of(theme)
+    tag = f"agents-{theme}"
+    width = W
+    chunks: list[str] = []
+    pill, _ = lime_pill(tag, "IA Y AGENTES", 32, 26, t)
+    chunks.append(pill)
+    chunks.append(text(tag, "Especialista", 32, 96, 44, t["text"], 700, box=(20, 64, width - 20, 130)))
+    chunks.append(text(tag, "Herramientas con las que construye agentes.", 32, 140, 24, t["muted"], 400, box=(20, 116, width - 20, 164)))
+    y = 172
+    row_h = 108
+    for glyph, label in AGENTS:
+        chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="{row_h - 12}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+        chunks.append(marks.plate(glyph, 48, y + 16, 64))
+        chunks.append(text(tag, label, 132, y + 48, 32, t["text"], 700, box=(124, y + 16, width - 40, y + row_h - 24)))
+        y += row_h
+    height = y + 16
+    body = "\n".join([backdrop(theme, width, height, True), *chunks, close_frame(theme, width, height)])
+    remember("agents", width, height)
+    return document(
+        width,
+        height,
+        "Especialista en IA y agentes",
+        "Claude, Codex, Grok Bot, Antigravity y Gemini.",
+        body,
+        motion=True,
+    )
+
+
+def build_logros(theme: str, data: dict) -> str:
+    t = theme_of(theme)
+    tag = f"logros-{theme}"
+    width = W
+    slugs = [slug for slug in data.get("achievements") or ["yolo"] if isinstance(slug, str)]
+    if not slugs:
+        slugs = ["yolo"]
+    chunks: list[str] = []
+    pill, _ = lime_pill(tag, "LOGROS", 32, 26, t)
+    chunks.append(pill)
+    chunks.append(text(tag, "GitHub", 32, 96, 44, t["text"], 700, box=(20, 64, width - 20, 130)))
+    chunks.append(text(tag, "Logros públicos del perfil.", 32, 140, 24, t["muted"], 400, box=(20, 116, width - 20, 164)))
+    y = 172
+    for slug in slugs:
+        title, detail = ACHIEVEMENT_COPY.get(slug, (slug.replace("-", " ").title(), "Logro público de GitHub"))
+        glyph = "yolo" if slug == "yolo" else "medal"
+        chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="132" rx="24" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
+        chunks.append(marks.plate(glyph, 48, y + 26, 80))
+        title_size = fit_size(title, width - 220, 32, 700, 22)
+        chunks.append(text(tag, title, 148, y + 52, title_size, t["text"], 700, box=(140, y + 24, width - 36, y + 78)))
+        detail_size = fit_size(detail, width - 220, 20, 400, 14)
+        chunks.append(text(tag, detail, 148, y + 90, detail_size, t["muted"], 400, box=(140, y + 70, width - 36, y + 116)))
+        y += 148
+    height = y + 12
+    body = "\n".join([backdrop(theme, width, height, True), *chunks, close_frame(theme, width, height)])
+    remember("logros", width, height)
+    return document(width, height, "Logros de GitHub", "Logros públicos verificados en el perfil de GitHub.", body, motion=True)
 
 
 def build_section(theme: str, key: str, kicker: str, title: str, desc: str) -> str:
     t = theme_of(theme)
     tag = f"section-{key}-{theme}"
-    width, height = W, 132
+    width = W
+    height = 140
+    kicker_size = 18
+    kicker_w = text_width(kicker, kicker_size, 700, 1.1) + 36
+    title_size = fit_size(title, width - 80, 40, 700, 30)
     box = (24, 12, width - 24, height - 12)
-    title_size = fit_size(title, width - 80, 44, 700, 32)
     body = "\n".join(
         [
             backdrop(theme, width, height, False),
-            text(tag, kicker, 36, 42, 22, t["accent"], 700, tracking=0.6, box=box),
-            text(tag, title, 36, 92, title_size, t["text"], 700, box=box),
+            f'<rect x="32" y="26" width="{kicker_w:.1f}" height="34" rx="17" fill="{t["lime"]}"/>',
+            text(tag, kicker, 50, 43, kicker_size, "#000000", 700, tracking=1.1, box=(32, 26, 32 + kicker_w, 60)),
+            text(tag, title, 32, 100, title_size, t["text"], 700, box=box),
             close_frame(theme, width, height),
         ]
     )
@@ -516,16 +651,22 @@ def build_section(theme: str, key: str, kicker: str, title: str, desc: str) -> s
 def build_closing(theme: str) -> str:
     t = theme_of(theme)
     tag = f"closing-{theme}"
-    width, height = W, 148
+    width = W
+    height = 168
     box = (24, 12, width - 24, height - 12)
     line = "Sistemas e inteligencia artificial"
-    line_size = fit_size(line, width - 80, 28, 400, 22)
+    line_size = fit_size(line, width - 80, 26, 400, 20)
+    pill = "TRABAJO REMOTO"
+    pill_size = 18
+    pill_w = text_width(pill, pill_size, 700, 1.1) + 36
+    pill_x = (width - pill_w) / 2
     body = "\n".join(
         [
             backdrop(theme, width, height, False),
-            text(tag, "NewApps", width / 2, 48, 36, t["accent"], 700, "middle", box=box),
-            text(tag, line, width / 2, 92, line_size, t["text"], 700, "middle", box=box),
-            text(tag, "Trabajo remoto", width / 2, 124, 24, t["muted"], 400, "middle", box=box),
+            text(tag, "NewApps", width / 2, 54, 40, t["text"], 700, "middle", box=box),
+            text(tag, line, width / 2, 96, line_size, t["muted"], 400, "middle", box=box),
+            f'<rect x="{pill_x:.1f}" y="116" width="{pill_w:.1f}" height="34" rx="17" fill="{t["lime"]}"/>',
+            text(tag, pill, width / 2, 133, pill_size, "#000000", 700, "middle", tracking=1.1, box=(pill_x, 116, pill_x + pill_w, 150)),
             close_frame(theme, width, height),
         ]
     )
@@ -566,12 +707,12 @@ def build_contact(theme: str, kind: str) -> str:
     body = "\n".join(
         [
             backdrop(theme, width, height, False),
-            f'<rect x="28" y="28" width="76" height="76" rx="22" fill="{t["inset"]}" stroke="{t["line"]}"/>',
+            f'<rect x="28" y="28" width="76" height="76" rx="22" fill="{t["inset"]}" stroke="{t["line"]}" stroke-width="1.5"/>',
             f'<g transform="translate(46 46) scale(1.7)">{contact_icon(icon, t["accent"])}</g>',
             text(tag, title, 124, 52, 32, t["text"], 700, box=box),
             text(tag, subtitle, 124, 90, sub_size, t["muted"], 400, box=box),
-            f'<circle cx="{width - 58}" cy="66" r="24" fill="{t["accent"]}"/>',
-            text(tag, "↗", width - 58, 66, 26, t["on_accent"], 700, "middle", box=(width - 82, 42, width - 34, 90)),
+            f'<circle cx="{width - 58}" cy="66" r="26" fill="{t["lime"]}"/>',
+            text(tag, "↗", width - 58, 66, 26, "#000000", 700, "middle", box=(width - 86, 40, width - 30, 92)),
             close_frame(theme, width, height),
         ]
     )
@@ -579,11 +720,13 @@ def build_contact(theme: str, kind: str) -> str:
     return document(width, height, title, desc, body)
 
 
-def picture(dark: str, light: str, alt: str, width: int, height: int) -> str:
+def picture(dark: str, light: str, alt: str) -> str:
+    # Sin height: en el WebView de GitHub para Android un height fijo no
+    # se encoge con el ancho y reserva un bloque blanco de cientos de px.
     return (
         f'<picture><source media="(prefers-color-scheme: dark)" srcset="{dark}" />'
         f'<source media="(prefers-color-scheme: light)" srcset="{light}" />'
-        f'<img alt="{esc(alt)}" src="{light}" width="{width}" height="{height}" /></picture>'
+        f'<img alt="{esc(alt)}" src="{light}" width="100%" /></picture>'
     )
 
 
@@ -603,27 +746,34 @@ def load_manifest() -> dict:
 
 
 def build_readme(manifest: dict) -> str:
-    def block(key: str, dark: str, light: str, alt: str) -> str:
-        width, height = SIZES[key]
-        return picture(dark, light, alt, width, height)
+    def block(dark: str, light: str, alt: str) -> str:
+        return f'<p align="center">{picture(dark, light, alt)}</p>'
 
     hero = block(
-        "hero",
         "./assets/hero-dark.svg",
         "./assets/hero-light.svg",
         "Leandro Márquez, ingeniero de sistemas con mención en IA, disponible para trabajo remoto",
     )
     profile = block(
-        "profile",
         "./assets/profile-dark.svg",
         "./assets/profile-light.svg",
         "Perfil: ingeniero de sistemas, diplomado en IA, NewApps, MediCore, tres empresas de México y APIs de Bancamiga, BNC y Bancaribe",
     )
-    projects_head = block("projects", "./assets/section-projects-dark.svg", "./assets/section-projects-light.svg", "Proyectos")
-    stack = block("stack", "./assets/stack-dark.svg", "./assets/stack-light.svg", "Arquitectura por capas y distribución real de lenguajes")
-    activity = block("activity", "./assets/section-activity-dark.svg", "./assets/section-activity-light.svg", "Actividad en GitHub")
-    snake = picture(SNAKE_DARK, SNAKE_LIGHT, "Serpiente animada sobre el calendario de contribuciones", 760, 166)
-    closing = block("closing", "./assets/closing-dark.svg", "./assets/closing-light.svg", "NewApps, sistemas e inteligencia artificial, trabajo remoto")
+    projects_head = block("./assets/section-projects-dark.svg", "./assets/section-projects-light.svg", "Proyectos")
+    logros = f'<p align="center"><a href="https://github.com/{USER}?tab=achievements">{picture("./assets/logros-dark.svg", "./assets/logros-light.svg", "Logros públicos de GitHub")}</a></p>'
+    agents = block(
+        "./assets/agents-dark.svg",
+        "./assets/agents-light.svg",
+        "Especialista en IA y agentes: Claude, Codex, Grok Bot, Antigravity y Gemini",
+    )
+    stack = block(
+        "./assets/stack-dark.svg",
+        "./assets/stack-light.svg",
+        "Stack y especialidades: TypeScript, JavaScript, Python, C#, HTML5, CSS3, SQL, React, Next.js, Node.js, NestJS, FastAPI, Docker, Cloudflare y Supabase",
+    )
+    activity = block("./assets/section-activity-dark.svg", "./assets/section-activity-light.svg", "Actividad en GitHub este año")
+    snake = block(SNAKE_DARK, SNAKE_LIGHT, "Serpiente animada sobre el calendario de contribuciones")
+    closing = block("./assets/closing-dark.svg", "./assets/closing-light.svg", "NewApps, sistemas e inteligencia artificial, trabajo remoto")
 
     def showcase(slug: str) -> str:
         item = manifest[slug]
@@ -631,10 +781,8 @@ def build_readme(manifest: dict) -> str:
             f"./assets/showcases/{slug}-dark.webp",
             f"./assets/showcases/{slug}-light.webp",
             item["alt"],
-            int(item["width"]),
-            int(item["height"]),
         )
-        return f'<p align="center">\n<a href="{item["href"]}">\n{card}\n</a>\n</p>'
+        return f'<p align="center"><a href="{item["href"]}">{card}</a></p>'
 
     contacts = []
     for kind, url, alt in (
@@ -642,12 +790,25 @@ def build_readme(manifest: dict) -> str:
         ("portfolio", PORTFOLIO_URL, "Portafolio de Leandro Márquez"),
         ("email", EMAIL_URL, "Correo de Leandro Márquez"),
     ):
-        width, height = SIZES[f"contact-{kind}"]
-        card = picture(f"./assets/contact/{kind}-dark.svg", f"./assets/contact/{kind}-light.svg", alt, width, height)
-        contacts.append(f'<p align="center">\n<a href="{url}">\n{card}\n</a>\n</p>')
+        card = picture(f"./assets/contact/{kind}-dark.svg", f"./assets/contact/{kind}-light.svg", alt)
+        contacts.append(f'<p align="center"><a href="{url}">{card}</a></p>')
 
     rest = [slug for slug in manifest if slug != "medicore"]
-    project_blocks = "\n\n".join(showcase(slug) for slug in rest)
+    parts = [
+        hero,
+        profile,
+        logros,
+        agents,
+        stack,
+        showcase("medicore"),
+        projects_head,
+        *[showcase(slug) for slug in rest],
+        activity,
+        snake,
+        *contacts,
+        closing,
+    ]
+    body = "\n".join(parts)
     return f"""<!--
 Perfil de Leandro Márquez (NewtonSupreme).
 
@@ -655,42 +816,13 @@ Los SVG de métricas los regenera .github/workflows/metrics.yml
 con la API de GitHub. Las tarjetas de proyectos viven en assets/showcases/.
 La serpiente sigue en la rama output.
 
+Los img no llevan height. En el WebView de GitHub para Android esa altura
+no se recalcula cuando el ancho baja y deja un hueco blanco entre tarjetas.
+
 Permisos: Settings > Actions > General > Workflow permissions > Read and write.
 -->
 
-<p align="center">
-{hero}
-</p>
-
-<p align="center">
-{profile}
-</p>
-
-{showcase("medicore")}
-
-<p align="center">
-{projects_head}
-</p>
-
-{project_blocks}
-
-<p align="center">
-{stack}
-</p>
-
-<p align="center">
-{activity}
-</p>
-
-<p align="center">
-{snake}
-</p>
-
-{chr(10).join(contacts)}
-
-<p align="center">
-{closing}
-</p>
+{body}
 """
 
 
@@ -773,6 +905,8 @@ def fetch_metrics(token: str) -> dict:
             if repo.get("fork"):
                 continue
             name = repo["name"]
+            if name == "aa":
+                continue
             count = int(repo.get("stargazers_count") or 0)
             stars += count
             repo_meta[name] = {"stars": count, "language": repo.get("language")}
@@ -814,20 +948,104 @@ def fetch_metrics(token: str) -> dict:
             live["current_streak"] = current
             live["longest_streak"] = longest
             live["weekly"] = weekly
+        span = fetch_contribution_span(token)
+        if span is not None:
+            live["contributions_span"] = span
+    me = github_json("https://api.github.com/user", token) if token else None
+    if isinstance(me, dict) and me.get("login") == USER and isinstance(me.get("owned_private_repos"), int):
+        live["private_repos"] = int(me["owned_private_repos"])
+    achievements = fetch_achievements()
+    if achievements:
+        live["achievements"] = achievements
     return live
+
+
+def fetch_contribution_span(token: str) -> int | None:
+    """Suma las contribuciones públicas desde el 1 de mayo de 2024.
+
+    La API solo acepta ventanas de un año, así que se parten sin solaparse.
+    """
+    start = date(2024, 5, 1)
+    end = date.today() + timedelta(days=1)
+    cursor = start
+    total = 0
+    query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar { totalContributions }
+        }
+      }
+    }
+    """
+    while cursor < end:
+        nxt = min(cursor + timedelta(days=364), end - timedelta(days=1))
+        if nxt < cursor:
+            break
+        payload = {
+            "query": query,
+            "variables": {
+                "login": USER,
+                "from": f"{cursor.isoformat()}T00:00:00Z",
+                "to": f"{nxt.isoformat()}T23:59:59Z",
+            },
+        }
+        gql = github_json("https://api.github.com/graphql", token, payload)
+        calendar = (
+            gql.get("data", {}).get("user", {}).get("contributionsCollection", {}).get("contributionCalendar")
+            if isinstance(gql, dict) and not gql.get("errors")
+            else None
+        )
+        if not isinstance(calendar, dict) or "totalContributions" not in calendar:
+            return None
+        total += int(calendar["totalContributions"])
+        cursor = nxt + timedelta(days=1)
+    return total
+
+
+def fetch_achievements() -> list[str] | None:
+    request = urllib.request.Request(
+        f"https://github.com/{USER}?tab=achievements",
+        headers={"User-Agent": "NewtonSupreme-profile"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            html = response.read().decode("utf-8", "replace")
+    except (urllib.error.URLError, TimeoutError):
+        return None
+    found: list[str] = []
+    for slug in re.findall(r"/achievements/([a-z0-9-]+)", html):
+        if slug not in found:
+            found.append(slug)
+    return found[:8] or None
 
 
 def merge_metrics(base: dict, live: dict) -> dict:
     merged = json.loads(json.dumps(base))
-    for key in ("commits_year", "public_repos", "stars", "current_streak", "longest_streak", "total_contributions"):
+    for key in (
+        "commits_year",
+        "public_repos",
+        "private_repos",
+        "stars",
+        "current_streak",
+        "longest_streak",
+        "total_contributions",
+        "contributions_span",
+    ):
         if isinstance(live.get(key), int):
             merged[key] = live[key]
+    if isinstance(live.get("achievements"), list) and live["achievements"]:
+        merged["achievements"] = [str(item) for item in live["achievements"]]
     if live.get("weekly"):
         merged["weekly"] = [int(item) for item in live["weekly"]]
     if live.get("languages"):
         merged["languages"] = {name: int(size) for name, size in live["languages"].items()}
     if live.get("repos"):
         merged["repos"] = live["repos"]
+    repos = merged.get("repos") or {}
+    if isinstance(repos, dict):
+        repos.pop("aa", None)
+        merged["repos"] = repos
     return merged
 
 
@@ -847,7 +1065,10 @@ def load_metrics() -> tuple[dict, bool]:
     print(
         "métricas: API "
         f'commits={merged["commits_year"]} repos={merged["public_repos"]} '
-        f'estrellas={merged["stars"]} racha={merged["current_streak"]}'
+        f'privados={merged.get("private_repos")} '
+        f'contribuciones={merged.get("contributions_span")} '
+        f'racha={merged["current_streak"]}/{merged["longest_streak"]} '
+        f'logros={",".join(merged.get("achievements") or [])}'
     )
     return merged, True
 
@@ -864,7 +1085,7 @@ def validate_svg(path: Path, content: str) -> None:
             raise SystemExit(f"Contenido no permitido ({token}) en {path}")
     if re.search(r"url\(\s*(?!#)", content):
         raise SystemExit(f"URL externa dentro de {path}")
-    if re.search(r"\bSenior\b|Claude Code|culminando|graduating|pendiente de título", content, re.IGNORECASE):
+    if re.search(r"\bSenior\b|Semi-Senior|Semi Senior|Claude Code|culminando|graduating|pendiente de título", content, re.IGNORECASE):
         raise SystemExit(f"Frase no permitida en {path}")
 
 
@@ -893,9 +1114,11 @@ def write_assets(data: dict) -> None:
     for theme in ("dark", "light"):
         write(ROOT / "assets" / f"hero-{theme}.svg", build_hero(theme))
         write(ROOT / "assets" / f"profile-{theme}.svg", build_profile(theme, data))
+        write(ROOT / "assets" / f"logros-{theme}.svg", build_logros(theme, data))
+        write(ROOT / "assets" / f"agents-{theme}.svg", build_agents(theme))
         write(ROOT / "assets" / f"stack-{theme}.svg", build_stack(theme, data))
         write(ROOT / "assets" / f"section-projects-{theme}.svg", build_section(theme, "projects", "PROYECTOS", "Código público", "Proyectos"))
-        write(ROOT / "assets" / f"section-activity-{theme}.svg", build_section(theme, "activity", "ACTIVIDAD", "Calendario público", "Actividad en GitHub"))
+        write(ROOT / "assets" / f"section-activity-{theme}.svg", build_section(theme, "activity", "ESTE AÑO", "Actividad", "Actividad en GitHub este año"))
         write(ROOT / "assets" / f"closing-{theme}.svg", build_closing(theme))
         for kind in ("linkedin", "portfolio", "email"):
             write(ROOT / "assets" / "contact" / f"{kind}-{theme}.svg", build_contact(theme, kind))
@@ -906,11 +1129,15 @@ def write_assets(data: dict) -> None:
 
 def write_readme(manifest: dict) -> None:
     content = build_readme(manifest)
-    banned = ("\u2014", "\u2013", "shields.io", "skillicons", "capsule-render", "readme-typing-svg", "komarev", "foreignObject", "Claude Code")
+    banned = ("\u2014", "\u2013", "shields.io", "skillicons", "capsule-render", "readme-typing-svg", "komarev", "foreignObject", "Claude Code", "Semi-Senior")
     for token in banned:
         if token in content:
             raise SystemExit(f"README con contenido no permitido: {token}")
-    if re.search(r"\bSenior\b|culminando|graduating|pendiente de título", content, re.IGNORECASE):
+    if re.search(r"<img\b[^>]*\bheight\s*=", content, re.IGNORECASE):
+        raise SystemExit("README: los img no llevan height")
+    if content.count('width="100%"') < 10:
+        raise SystemExit("README: los img deben usar width 100%")
+    if re.search(r"\bSenior\b|Semi Senior|culminando|graduating|pendiente de título", content, re.IGNORECASE):
         raise SystemExit("README con una frase no permitida")
     for needle in (MEDICORE_URL, LINKEDIN_URL, PORTFOLIO_URL, EMAIL_URL, SNAKE_DARK, SNAKE_LIGHT):
         if needle not in content:

@@ -1,10 +1,10 @@
 {
-  "commits_year": 469,
+  "commits_year": 471,
   "public_repos": 15,
   "stars": 1,
   "current_streak": 1,
   "longest_streak": 19,
-  "total_contributions": 1212,
+  "total_contributions": 1216,
   "weekly": [
     0,
     0,
@@ -58,17 +58,17 @@
     0,
     1,
     0,
-    17
+    21
   ],
   "languages": {
     "TypeScript": 5806150,
     "Aiken": 60837,
-    "JavaScript": 279715,
+    "JavaScript": 295070,
     "Just": 9501,
     "CSS": 172191,
     "Shell": 20802,
     "HTML": 509260,
-    "Python": 235791,
+    "Python": 225636,
     "PLpgSQL": 122930,
     "Java": 22042,
     "PHP": 52175,
@@ -103,10 +103,6 @@
       "stars": 0,
       "language": "JavaScript"
     },
-    "aa": {
-      "stars": 0,
-      "language": null
-    },
     "Ejercicios-JS-S1": {
       "stars": 0,
       "language": "HTML"
@@ -135,5 +131,10 @@
       "stars": 1,
       "language": "HTML"
     }
-  }
+  },
+  "private_repos": 21,
+  "contributions_span": 1295,
+  "achievements": [
+    "yolo"
+  ]
 }

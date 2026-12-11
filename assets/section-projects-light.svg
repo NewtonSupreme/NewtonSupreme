@@ -1,41 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="132" viewBox="0 0 760 132" role="img" aria-label="Código público" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="140" viewBox="0 0 760 140" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Código público" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title>Código público</title>
   <desc>Proyectos</desc>
   
   <defs>
-    <clipPath id="frame"><rect width="760" height="132" rx="28"/></clipPath>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 H 0 V 32" fill="none" stroke="#047857" stroke-opacity="0.18" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f2fbf7"/>
-      <stop offset="1" stop-color="#ffffff"/>
-    </linearGradient>
-    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
-      <stop offset="0" stop-color="#047857" stop-opacity="0.2"/>
-      <stop offset="72%" stop-color="#047857" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
-      <stop offset="0" stop-color="#059669" stop-opacity="0.13"/>
-      <stop offset="70%" stop-color="#059669" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
+    <clipPath id="frame"><rect width="760" height="140" rx="26"/></clipPath>
     <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#047857" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#047857" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ACE524" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ACE524" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="760" height="132" fill="url(#wash)"/>
-    <rect width="760" height="132" fill="url(#grid)" opacity="0.45"/>
-    <ellipse cx="638" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
-    <ellipse cx="30" cy="122" rx="240" ry="130" fill="url(#glowB)"/>
-    <rect width="760" height="110" fill="url(#sheen)"/>
-<text x="36.0" y="42.0" fill="#047857" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="0.6">PROYECTOS</text>
-<text x="36.0" y="92.0" fill="#052e22" font-size="44" font-weight="700" text-anchor="start" dominant-baseline="central">Código público</text>
-</g><rect x="1" y="1" width="758" height="130" rx="27" fill="none" stroke="#b7e7d4" stroke-width="1.5"/>
+    <rect width="760" height="140" fill="#FFFFFF"/>
+    <rect width="760" height="6" fill="#ACE524"/>
+    
+<rect x="32" y="26" width="160.5" height="34" rx="17" fill="#ACE524"/>
+<text x="50.0" y="43.0" fill="#000000" font-size="18" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="1.1">PROYECTOS</text>
+<text x="32.0" y="100.0" fill="#000000" font-size="40" font-weight="700" text-anchor="start" dominant-baseline="central">Código público</text>
+</g><rect x="1.25" y="1.25" width="757.5" height="137.5" rx="25" fill="none" stroke="#000000" stroke-width="2.5"/>
 </svg>
