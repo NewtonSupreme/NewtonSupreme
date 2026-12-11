@@ -528,7 +528,7 @@ def build_stack(theme: str, data: dict) -> str:
             x = 28 + col * (tile_w + 14)
             cy = y + row * (tile_h + 12)
             chunks.append(f'<rect x="{x:.1f}" y="{cy:.1f}" width="{tile_w:.1f}" height="{tile_h}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
-            chunks.append(marks.plate(glyph, x + 16, cy + 20, 64))
+            chunks.append(marks.plate(glyph, x + 16, cy + 20, 64, theme))
             label_size = fit_size(label, tile_w - 112, 24, 700, 16)
             chunks.append(text(tag, label, x + 96, cy + 52, label_size, t["text"], 700, box=(x + 92, cy + 16, x + tile_w - 12, cy + tile_h - 12)))
         rows = (len(items) + 1) // 2
@@ -581,7 +581,7 @@ def build_agents(theme: str) -> str:
     row_h = 108
     for glyph, label in AGENTS:
         chunks.append(f'<rect x="28" y="{y}" width="{width - 56}" height="{row_h - 12}" rx="22" fill="{t["card"]}" stroke="{t["line"]}" stroke-width="1.5"/>')
-        chunks.append(marks.plate(glyph, 48, y + 16, 64))
+        chunks.append(marks.plate(glyph, 48, y + 16, 64, theme))
         chunks.append(text(tag, label, 132, y + 48, 32, t["text"], 700, box=(124, y + 16, width - 40, y + row_h - 24)))
         y += row_h
     height = y + 16
