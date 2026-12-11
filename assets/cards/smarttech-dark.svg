@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="158" viewBox="0 0 424 158" role="img" aria-label="SmartTech Panel">
+  <title>SmartTech Panel</title>
+  <desc>Panel administrativo en PHP para productos y operación interna.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="424" height="158" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)" font-family="Segoe UI, Ubuntu, Cantarell, Helvetica Neue, Arial, sans-serif">
+    <rect width="424" height="158" fill="#111827"/>
+    <rect width="424" height="5" fill="url(#accent)"/>
+    <rect x="0" y="0" width="6" height="158" fill="#4F5D95"/>
+<text x="24" y="28" fill="#22D3EE" font-size="11" font-weight="700" text-anchor="start" dominant-baseline="middle" >PHP · Admin</text>
+<text x="24" y="54" fill="#F8FAFC" font-size="20" font-weight="700" text-anchor="start" dominant-baseline="middle" >SmartTech Panel</text>
+<text x="24" y="80" fill="#94A3B8" font-size="13" font-weight="500" text-anchor="start" dominant-baseline="middle" >Panel administrativo en PHP</text>
+<text x="24" y="98" fill="#94A3B8" font-size="13" font-weight="500" text-anchor="start" dominant-baseline="middle" >para productos y operación interna.</text>
+<rect x="24" y="112" width="42" height="26" rx="13" fill="#0F172A" stroke="#243044"/>
+<text x="45.0" y="125.5" fill="#E2E8F0" font-size="12" font-weight="600" text-anchor="middle" dominant-baseline="middle" >PHP</text>
+<rect x="72" y="112" width="48" height="26" rx="13" fill="#0F172A" stroke="#243044"/>
+<text x="96.0" y="125.5" fill="#E2E8F0" font-size="12" font-weight="600" text-anchor="middle" dominant-baseline="middle" >CRUD</text>
+<rect x="126" y="112" width="55" height="26" rx="13" fill="#0F172A" stroke="#243044"/>
+<text x="153.5" y="125.5" fill="#E2E8F0" font-size="12" font-weight="600" text-anchor="middle" dominant-baseline="middle" >Panel</text>
+  </g>
+  <rect width="424" height="158" rx="22" fill="none" stroke="#243044" stroke-width="1.5"/>
+</svg>
