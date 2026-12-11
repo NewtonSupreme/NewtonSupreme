@@ -1,104 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="1400" viewBox="0 0 760 1400" role="img" aria-label="Perfil y telemetría de Leandro Márquez" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-  <title>Perfil y telemetría de Leandro Márquez</title>
-  <desc>Ingeniero de Sistemas, diplomado en IA, NewApps, MediCore, tres empresas de México y APIs de Bancamiga, BNC y Bancaribe.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1260" viewBox="0 0 760 1260" role="img" aria-label="Perfil y actividad de Leandro Márquez" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>Perfil y actividad de Leandro Márquez</title>
+  <desc>Ingeniero de Sistemas, diplomado en IA, NewApps, MediCore, tres empresas de México y bancos Bancamiga, BNC y Bancaribe.</desc>
   <style><![CDATA[
-.driftA, .driftB { transform-box: fill-box; transform-origin: center; }
-.driftA { animation: driftA 18s ease-in-out infinite; }
-.driftB { animation: driftB 22s ease-in-out infinite; }
 .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.ring { animation: ring 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes driftA { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(18px, 12px); } }
-@keyframes driftB { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-14px, 8px); } }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-@keyframes ring { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
-  .driftA, .driftB, .pulse, .ring { animation: none; }
-  .ring, .motion { opacity: 0; }
+  .pulse { animation: none; }
 }
 ]]></style>
-  <defs>
-    <clipPath id="frame"><rect width="760" height="1400" rx="28"/></clipPath>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 H 0 V 32" fill="none" stroke="#4ade80" stroke-opacity="0.18" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0c1c16"/>
-      <stop offset="1" stop-color="#050a08"/>
-    </linearGradient>
-    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
-      <stop offset="0" stop-color="#4ade80" stop-opacity="0.4"/>
-      <stop offset="72%" stop-color="#4ade80" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
-      <stop offset="0" stop-color="#34d399" stop-opacity="0.26"/>
-      <stop offset="70%" stop-color="#34d399" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4ade80" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="760" height="1400" fill="url(#wash)"/>
-    <rect width="760" height="1400" fill="url(#grid)" opacity="0.45"/>
-    <ellipse class="driftA" cx="638" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
-    <ellipse class="driftB" cx="30" cy="1390" rx="240" ry="130" fill="url(#glowB)"/>
-    <rect width="760" height="110" fill="url(#sheen)"/>
-<circle class="pulse" cx="52" cy="52" r="7" fill="#4ade80"/>
-<text x="70.0" y="52.0" fill="#4ade80" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="0.8">EN VIVO</text>
-<text x="36.0" y="108.0" fill="#f4fbf7" font-size="48" font-weight="700" text-anchor="start" dominant-baseline="central">Perfil</text>
-<text x="36.0" y="168.0" fill="#f4fbf7" font-size="36" font-weight="700" text-anchor="start" dominant-baseline="central">Ingeniero de Sistemas</text>
-<text x="36.0" y="214.0" fill="#4ade80" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">Mención IA · Summa Cum Laude</text>
-<rect x="28" y="256" width="704" height="108" rx="20" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="28" y="256" width="6" height="108" rx="3" fill="#4ade80"/>
-<text x="56.0" y="310.0" fill="#4ade80" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">01</text>
-<text x="128.0" y="294.0" fill="#f4fbf7" font-size="30" font-weight="700" text-anchor="start" dominant-baseline="central">Diplomado en IA</text>
-<text x="128.0" y="330.0" fill="#c9ebdc" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">Aplicada a la Ingeniería · 2026</text>
-<rect x="28" y="378" width="704" height="108" rx="20" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="28" y="378" width="6" height="108" rx="3" fill="#4ade80"/>
-<text x="56.0" y="432.0" fill="#4ade80" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">02</text>
-<text x="128.0" y="416.0" fill="#f4fbf7" font-size="30" font-weight="700" text-anchor="start" dominant-baseline="central">Fundador de NewApps</text>
-<text x="128.0" y="452.0" fill="#c9ebdc" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">Creador de MediCore</text>
-<rect x="28" y="500" width="704" height="108" rx="20" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="28" y="500" width="6" height="108" rx="3" fill="#4ade80"/>
-<text x="56.0" y="554.0" fill="#4ade80" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">03</text>
-<text x="128.0" y="538.0" fill="#f4fbf7" font-size="30" font-weight="700" text-anchor="start" dominant-baseline="central">Tres empresas de México</text>
-<text x="128.0" y="574.0" fill="#c9ebdc" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">De forma simultánea</text>
-<rect x="28" y="622" width="704" height="108" rx="20" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="28" y="622" width="6" height="108" rx="3" fill="#4ade80"/>
-<text x="56.0" y="676.0" fill="#4ade80" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">04</text>
-<text x="128.0" y="660.0" fill="#f4fbf7" font-size="30" font-weight="700" text-anchor="start" dominant-baseline="central">APIs bancarias en producción</text>
-<text x="128.0" y="696.0" fill="#c9ebdc" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">Bancamiga · BNC · Bancaribe</text>
-<circle class="pulse" cx="48" cy="760" r="6" fill="#4ade80"/>
-<text x="66.0" y="760.0" fill="#f4fbf7" font-size="36" font-weight="700" text-anchor="start" dominant-baseline="central">Telemetría</text>
-<rect x="28.0" y="792" width="344.0" height="168" rx="22" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="50.0" y="814" width="36" height="5" rx="2.5" fill="#4ade80"/>
-<text x="50.0" y="870.0" fill="#4ade80" font-size="52" font-weight="700" text-anchor="start" dominant-baseline="central">469</text>
-<text x="50.0" y="910.0" fill="#f4fbf7" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Commits del año</text>
-<rect x="388.0" y="792" width="344.0" height="168" rx="22" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="410.0" y="814" width="36" height="5" rx="2.5" fill="#4ade80"/>
-<text x="410.0" y="870.0" fill="#4ade80" font-size="52" font-weight="700" text-anchor="start" dominant-baseline="central">1.212</text>
-<text x="410.0" y="910.0" fill="#f4fbf7" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Contribuciones</text>
-<rect x="28.0" y="976" width="344.0" height="168" rx="22" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="50.0" y="998" width="36" height="5" rx="2.5" fill="#4ade80"/>
-<text x="50.0" y="1054.0" fill="#4ade80" font-size="52" font-weight="700" text-anchor="start" dominant-baseline="central">1</text>
-<text x="50.0" y="1094.0" fill="#f4fbf7" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Racha actual</text>
-<text x="50.0" y="1122.0" fill="#c9ebdc" font-size="20" font-weight="400" text-anchor="start" dominant-baseline="central">Máxima 19 días</text>
-<rect x="388.0" y="976" width="344.0" height="168" rx="22" fill="#0a1410" stroke="#1c4a38"/>
-<rect x="410.0" y="998" width="36" height="5" rx="2.5" fill="#4ade80"/>
-<text x="410.0" y="1054.0" fill="#4ade80" font-size="52" font-weight="700" text-anchor="start" dominant-baseline="central">15</text>
-<text x="410.0" y="1094.0" fill="#f4fbf7" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Repos públicos</text>
-<rect x="28" y="1168" width="704" height="168" rx="22" fill="#0a1410" stroke="#1c4a38"/>
-<text x="52.0" y="1200.0" fill="#f4fbf7" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Actividad semanal</text>
-<path d="M 52.0 1298.0 L 64.9 1298.0 L 77.7 1298.0 L 90.6 1298.0 L 103.5 1298.0 L 116.3 1298.0 L 129.2 1298.0 L 142.0 1298.0 L 154.9 1292.3 L 167.8 1288.7 L 180.6 1286.6 L 193.5 1296.6 L 206.4 1295.9 L 219.2 1280.8 L 232.1 1265.8 L 244.9 1280.1 L 257.8 1274.4 L 270.7 1270.8 L 283.5 1295.9 L 296.4 1272.2 L 309.3 1266.5 L 322.1 1262.9 L 335.0 1276.5 L 347.8 1285.8 L 360.7 1293.7 L 373.6 1268.7 L 386.4 1258.6 L 399.3 1285.8 L 412.2 1294.4 L 425.0 1264.4 L 437.9 1278.7 L 450.7 1274.4 L 463.6 1288.0 L 476.5 1233.6 L 489.3 1250.8 L 502.2 1287.3 L 515.1 1283.7 L 527.9 1220.0 L 540.8 1281.5 L 553.6 1297.3 L 566.5 1296.6 L 579.4 1296.6 L 592.2 1283.0 L 605.1 1290.8 L 618.0 1284.4 L 630.8 1270.1 L 643.7 1269.4 L 656.5 1222.1 L 669.4 1298.0 L 682.3 1297.3 L 695.1 1298.0 L 708.0 1285.8 L 708.0 1298.0 L 52.0 1298.0 Z" fill="url(#sparkFill)"/>
-<path d="M 52.0 1298.0 L 64.9 1298.0 L 77.7 1298.0 L 90.6 1298.0 L 103.5 1298.0 L 116.3 1298.0 L 129.2 1298.0 L 142.0 1298.0 L 154.9 1292.3 L 167.8 1288.7 L 180.6 1286.6 L 193.5 1296.6 L 206.4 1295.9 L 219.2 1280.8 L 232.1 1265.8 L 244.9 1280.1 L 257.8 1274.4 L 270.7 1270.8 L 283.5 1295.9 L 296.4 1272.2 L 309.3 1266.5 L 322.1 1262.9 L 335.0 1276.5 L 347.8 1285.8 L 360.7 1293.7 L 373.6 1268.7 L 386.4 1258.6 L 399.3 1285.8 L 412.2 1294.4 L 425.0 1264.4 L 437.9 1278.7 L 450.7 1274.4 L 463.6 1288.0 L 476.5 1233.6 L 489.3 1250.8 L 502.2 1287.3 L 515.1 1283.7 L 527.9 1220.0 L 540.8 1281.5 L 553.6 1297.3 L 566.5 1296.6 L 579.4 1296.6 L 592.2 1283.0 L 605.1 1290.8 L 618.0 1284.4 L 630.8 1270.1 L 643.7 1269.4 L 656.5 1222.1 L 669.4 1298.0 L 682.3 1297.3 L 695.1 1298.0 L 708.0 1285.8" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle class="pulse" cx="708.0" cy="1285.8" r="5" fill="#4ade80"/>
-<circle cx="44" cy="1356" r="6" fill="#4ade80"/>
-<text x="62.0" y="1356.0" fill="#c9ebdc" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">1 estrella recibida</text>
-</g><rect x="1" y="1" width="758" height="1398" rx="27" fill="none" stroke="#1c4a38" stroke-width="1.5"/>
+  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.38"/></filter></defs>
+  <defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ACE524" stop-opacity="0.55"/><stop offset="1" stop-color="#ACE524" stop-opacity="0"/></linearGradient></defs>
+<rect x="14.0" y="14.0" width="732.0" height="695.0" rx="36" fill="#ACE524" filter="url(#shadow)"/>
+<rect x="42.0" y="42.0" width="152.2" height="46.0" rx="23.0" fill="#ACE524"/>
+<text x="118.1" y="65.0" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="1.6">ESTE AÑO</text>
+<text x="42.0" y="175.4" fill="#000000" font-size="112" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="-4">470</text>
+<text x="42.0" y="245.0" fill="#000000" font-size="32" font-weight="800" text-anchor="start" dominant-baseline="central">commits este año</text>
+<rect x="42.0" y="273.0" width="676.0" height="156.0" rx="28" fill="#0A0A0A"/>
+<path d="M 60.0 409.0 Q 72.5 409.0 78.8 409.0 Q 85.1 409.0 91.4 409.0 Q 97.6 409.0 103.9 409.0 Q 110.2 409.0 116.5 409.0 Q 122.7 409.0 129.0 409.0 Q 135.3 409.0 141.6 409.0 Q 147.8 409.0 154.1 404.9 Q 160.4 400.8 166.7 398.3 Q 172.9 395.7 179.2 394.1 Q 185.5 392.6 191.8 399.8 Q 198.0 407.0 204.3 406.5 Q 210.6 406.0 216.9 395.2 Q 223.1 384.4 229.4 373.6 Q 235.7 362.8 242.0 373.1 Q 248.2 383.4 254.5 379.2 Q 260.8 375.1 267.1 372.6 Q 273.3 370.0 279.6 388.0 Q 285.9 406.0 292.2 389.0 Q 298.4 372.0 304.7 367.9 Q 311.0 363.8 317.3 361.3 Q 323.5 358.7 329.8 368.5 Q 336.1 378.2 342.4 384.9 Q 348.6 391.6 354.9 397.2 Q 361.2 402.9 367.5 384.9 Q 373.7 366.9 380.0 359.7 Q 386.3 352.5 392.5 372.0 Q 398.8 391.6 405.1 397.7 Q 411.4 403.9 417.6 382.3 Q 423.9 360.7 430.2 371.0 Q 436.5 381.3 442.7 378.2 Q 449.0 375.1 455.3 384.9 Q 461.6 394.7 467.8 355.6 Q 474.1 316.6 480.4 328.9 Q 486.7 341.2 492.9 367.4 Q 499.2 393.6 505.5 391.1 Q 511.8 388.5 518.0 342.8 Q 524.3 297.0 530.6 341.2 Q 536.9 385.4 543.1 396.7 Q 549.4 408.0 555.7 407.5 Q 562.0 407.0 568.2 407.0 Q 574.5 407.0 580.8 397.2 Q 587.1 387.5 593.3 393.1 Q 599.6 398.8 605.9 394.1 Q 612.2 389.5 618.4 379.2 Q 624.7 369.0 631.0 368.5 Q 637.3 367.9 643.5 334.0 Q 649.8 300.1 656.1 354.6 Q 662.4 409.0 668.6 408.5 Q 674.9 408.0 681.2 408.5 Q 687.5 409.0 693.7 399.3 L 700.0 389.5 L 700.0 415.0 L 60.0 415.0 Z" fill="url(#sparkFill)"/>
+<path d="M 60.0 409.0 Q 72.5 409.0 78.8 409.0 Q 85.1 409.0 91.4 409.0 Q 97.6 409.0 103.9 409.0 Q 110.2 409.0 116.5 409.0 Q 122.7 409.0 129.0 409.0 Q 135.3 409.0 141.6 409.0 Q 147.8 409.0 154.1 404.9 Q 160.4 400.8 166.7 398.3 Q 172.9 395.7 179.2 394.1 Q 185.5 392.6 191.8 399.8 Q 198.0 407.0 204.3 406.5 Q 210.6 406.0 216.9 395.2 Q 223.1 384.4 229.4 373.6 Q 235.7 362.8 242.0 373.1 Q 248.2 383.4 254.5 379.2 Q 260.8 375.1 267.1 372.6 Q 273.3 370.0 279.6 388.0 Q 285.9 406.0 292.2 389.0 Q 298.4 372.0 304.7 367.9 Q 311.0 363.8 317.3 361.3 Q 323.5 358.7 329.8 368.5 Q 336.1 378.2 342.4 384.9 Q 348.6 391.6 354.9 397.2 Q 361.2 402.9 367.5 384.9 Q 373.7 366.9 380.0 359.7 Q 386.3 352.5 392.5 372.0 Q 398.8 391.6 405.1 397.7 Q 411.4 403.9 417.6 382.3 Q 423.9 360.7 430.2 371.0 Q 436.5 381.3 442.7 378.2 Q 449.0 375.1 455.3 384.9 Q 461.6 394.7 467.8 355.6 Q 474.1 316.6 480.4 328.9 Q 486.7 341.2 492.9 367.4 Q 499.2 393.6 505.5 391.1 Q 511.8 388.5 518.0 342.8 Q 524.3 297.0 530.6 341.2 Q 536.9 385.4 543.1 396.7 Q 549.4 408.0 555.7 407.5 Q 562.0 407.0 568.2 407.0 Q 574.5 407.0 580.8 397.2 Q 587.1 387.5 593.3 393.1 Q 599.6 398.8 605.9 394.1 Q 612.2 389.5 618.4 379.2 Q 624.7 369.0 631.0 368.5 Q 637.3 367.9 643.5 334.0 Q 649.8 300.1 656.1 354.6 Q 662.4 409.0 668.6 408.5 Q 674.9 408.0 681.2 408.5 Q 687.5 409.0 693.7 399.3 L 700.0 389.5" fill="none" stroke="#ACE524" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="pulse" cx="700.0" cy="389.5" r="6" fill="#ACE524"/>
+<rect x="42.0" y="445.0" width="217.3" height="168.0" rx="28" fill="#FFFFFF"/>
+<text x="150.7" y="497.0" fill="#000000" font-size="58" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="-1.5">15</text>
+<text x="150.7" y="547.0" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central">repositorios</text>
+<text x="150.7" y="577.0" fill="#000000" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">públicos</text>
+<rect x="271.3" y="445.0" width="217.3" height="168.0" rx="28" fill="#FFFFFF"/>
+<text x="380.0" y="497.0" fill="#000000" font-size="58" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="-1.5">3</text>
+<text x="380.0" y="547.0" fill="#000000" font-size="18" font-weight="800" text-anchor="middle" dominant-baseline="central">empresas de México</text>
+<text x="380.0" y="577.0" fill="#000000" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">simultáneas</text>
+<rect x="500.7" y="445.0" width="217.3" height="168.0" rx="28" fill="#FFFFFF"/>
+<text x="609.3" y="497.0" fill="#000000" font-size="58" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="-1.5">3</text>
+<text x="609.3" y="547.0" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central">bancos</text>
+<text x="609.3" y="577.0" fill="#000000" font-size="18" font-weight="700" text-anchor="middle" dominant-baseline="central">en producción</text>
+<rect x="42.0" y="629.0" width="165.4" height="52.0" rx="26.0" fill="#0A0A0A"/>
+<text x="124.7" y="655.0" fill="#FFFFFF" font-size="24" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="-0.3">Bancamiga</text>
+<rect x="217.4" y="629.0" width="88.7" height="52.0" rx="26.0" fill="#0A0A0A"/>
+<text x="261.7" y="655.0" fill="#FFFFFF" font-size="24" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="-0.3">BNC</text>
+<rect x="316.0" y="629.0" width="153.8" height="52.0" rx="26.0" fill="#0A0A0A"/>
+<text x="393.0" y="655.0" fill="#FFFFFF" font-size="24" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="-0.3">Bancaribe</text>
+<rect x="14.0" y="14.0" width="732.0" height="695.0" rx="36" fill="none" stroke="#000000" stroke-width="2.5"/>
+<rect x="14.0" y="727.0" width="732.0" height="511.5" rx="36" fill="#0A0A0A" filter="url(#shadow)"/>
+<rect x="42.0" y="755.0" width="115.2" height="46.0" rx="23.0" fill="#ACE524"/>
+<text x="99.6" y="778.0" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="1.6">PERFIL</text>
+<text x="42.0" y="846.8" fill="#FFFFFF" font-size="48" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="-1.2">Ingeniero de Sistemas</text>
+<text x="42.0" y="893.2" fill="#ACE524" font-size="28" font-weight="800" text-anchor="start" dominant-baseline="central">Mención IA · Summa Cum Laude</text>
+<text x="42.0" y="930.6" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Diplomado en IA Aplicada a la Ingeniería (2026)</text>
+<rect x="42.0" y="958.6" width="676.0" height="76.0" rx="38" fill="#ACE524"/>
+<text x="380.0" y="996.6" fill="#000000" font-size="30" font-weight="800" text-anchor="middle" dominant-baseline="central">Diplomado IA 2026</text>
+<rect x="42.0" y="1046.6" width="676.0" height="76.0" rx="38" fill="#ACE524"/>
+<text x="380.0" y="1084.6" fill="#000000" font-size="30" font-weight="800" text-anchor="middle" dominant-baseline="central">Fundador de NewApps</text>
+<rect x="42.0" y="1134.6" width="676.0" height="76.0" rx="38" fill="#ACE524"/>
+<text x="380.0" y="1172.6" fill="#000000" font-size="30" font-weight="800" text-anchor="middle" dominant-baseline="central">Creador de MediCore</text>
+<rect x="14.0" y="727.0" width="732.0" height="511.5" rx="36" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
 </svg>

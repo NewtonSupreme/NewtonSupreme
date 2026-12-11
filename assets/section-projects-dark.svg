@@ -1,41 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="132" viewBox="0 0 760 132" role="img" aria-label="Código público" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="133" viewBox="0 0 760 133" role="img" aria-label="Código público" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
   <title>Código público</title>
   <desc>Proyectos</desc>
   
-  <defs>
-    <clipPath id="frame"><rect width="760" height="132" rx="28"/></clipPath>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 H 0 V 32" fill="none" stroke="#4ade80" stroke-opacity="0.18" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0c1c16"/>
-      <stop offset="1" stop-color="#050a08"/>
-    </linearGradient>
-    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
-      <stop offset="0" stop-color="#4ade80" stop-opacity="0.4"/>
-      <stop offset="72%" stop-color="#4ade80" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
-      <stop offset="0" stop-color="#34d399" stop-opacity="0.26"/>
-      <stop offset="70%" stop-color="#34d399" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4ade80" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#4ade80" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="760" height="132" fill="url(#wash)"/>
-    <rect width="760" height="132" fill="url(#grid)" opacity="0.45"/>
-    <ellipse cx="638" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
-    <ellipse cx="30" cy="122" rx="240" ry="130" fill="url(#glowB)"/>
-    <rect width="760" height="110" fill="url(#sheen)"/>
-<text x="36.0" y="42.0" fill="#4ade80" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central" letter-spacing="0.6">PROYECTOS</text>
-<text x="36.0" y="92.0" fill="#f4fbf7" font-size="44" font-weight="700" text-anchor="start" dominant-baseline="central">Código público</text>
-</g><rect x="1" y="1" width="758" height="130" rx="27" fill="none" stroke="#1c4a38" stroke-width="1.5"/>
+  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.38"/></filter></defs>
+  <rect x="8.0" y="8.0" width="176.6" height="46.0" rx="23.0" fill="#ACE524"/>
+<text x="96.3" y="31.0" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="1.5">PROYECTOS</text>
+<text x="8.0" y="100.7" fill="#FFFFFF" font-size="56" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="-1.6">Código público</text>
 </svg>
