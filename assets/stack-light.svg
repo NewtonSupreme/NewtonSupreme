@@ -1,88 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="1260" viewBox="0 0 760 1260" role="img" aria-label="Stack y lenguajes" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-  <title>Stack y lenguajes</title>
-  <desc>Arquitectura por capas y distribución real de lenguajes.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1211" viewBox="0 0 760 1211" role="img" aria-label="Analíticas del stack" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>Analíticas del stack</title>
+  <desc>Distribución real de lenguajes y arquitectura por capas.</desc>
   
-  <defs>
-    <clipPath id="frame"><rect width="760" height="1260" rx="28"/></clipPath>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 H 0 V 32" fill="none" stroke="#047857" stroke-opacity="0.18" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f2fbf7"/>
-      <stop offset="1" stop-color="#ffffff"/>
-    </linearGradient>
-    <radialGradient id="glowA" cx="86%" cy="0%" r="58%">
-      <stop offset="0" stop-color="#047857" stop-opacity="0.2"/>
-      <stop offset="72%" stop-color="#047857" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowB" cx="0%" cy="108%" r="50%">
-      <stop offset="0" stop-color="#059669" stop-opacity="0.13"/>
-      <stop offset="70%" stop-color="#059669" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#047857" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#047857" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="760" height="1260" fill="url(#wash)"/>
-    <rect width="760" height="1260" fill="url(#grid)" opacity="0.45"/>
-    <ellipse cx="638" cy="24" rx="280" ry="150" fill="url(#glowA)"/>
-    <ellipse cx="30" cy="1250" rx="240" ry="130" fill="url(#glowB)"/>
-    <rect width="760" height="110" fill="url(#sheen)"/>
-<text x="36.0" y="58.0" fill="#052e22" font-size="48" font-weight="700" text-anchor="start" dominant-baseline="central">Stack</text>
-<text x="36.0" y="108.0" fill="#047857" font-size="28" font-weight="700" text-anchor="start" dominant-baseline="central">Arquitectura por capas</text>
-<rect x="28" y="140" width="704" height="96" rx="18" fill="#f3fbf7" stroke="#b7e7d4"/>
-<text x="48.0" y="172.0" fill="#047857" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Producto</text>
-<text x="48.0" y="206.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">TypeScript · React · Next.js · Flutter</text>
-<rect x="28" y="248" width="704" height="96" rx="18" fill="#f3fbf7" stroke="#b7e7d4"/>
-<text x="48.0" y="280.0" fill="#047857" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Backend</text>
-<text x="48.0" y="314.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Node.js · NestJS · Python · FastAPI</text>
-<rect x="28" y="356" width="704" height="96" rx="18" fill="#f3fbf7" stroke="#b7e7d4"/>
-<text x="48.0" y="388.0" fill="#047857" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Banca</text>
-<text x="48.0" y="422.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">.NET · Bancamiga · BNC · Bancaribe</text>
-<rect x="28" y="464" width="704" height="96" rx="18" fill="#f3fbf7" stroke="#b7e7d4"/>
-<text x="48.0" y="496.0" fill="#047857" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Inteligencia</text>
-<text x="48.0" y="530.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">RAG · Agentes · Visión · PostgreSQL</text>
-<rect x="28" y="572" width="704" height="96" rx="18" fill="#f3fbf7" stroke="#b7e7d4"/>
-<text x="48.0" y="604.0" fill="#047857" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Infraestructura</text>
-<text x="48.0" y="638.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Docker · Cloudflare · Supabase · Vercel</text>
-<text x="36.0" y="712.0" fill="#052e22" font-size="40" font-weight="700" text-anchor="start" dominant-baseline="central">Lenguajes</text>
-<text x="36.0" y="748.0" fill="#1a4f3e" font-size="24" font-weight="400" text-anchor="start" dominant-baseline="central">Por bytes en los repositorios públicos.</text>
-<rect x="36" y="782" width="16" height="16" rx="4" fill="#047857"/>
-<text x="64.0" y="790.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">TypeScript</text>
-<text x="724.0" y="790.0" fill="#047857" font-size="26" font-weight="700" text-anchor="end" dominant-baseline="central">79,7%</text>
-<rect x="36" y="816" width="688" height="14" rx="7" fill="#d7f3e6"/>
-<rect x="36" y="816" width="548.6" height="14" rx="7" fill="#047857"/>
-<rect x="36" y="858" width="16" height="16" rx="4" fill="#059669"/>
-<text x="64.0" y="866.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">HTML</text>
-<text x="724.0" y="866.0" fill="#047857" font-size="26" font-weight="700" text-anchor="end" dominant-baseline="central">7,0%</text>
-<rect x="36" y="892" width="688" height="14" rx="7" fill="#d7f3e6"/>
-<rect x="36" y="892" width="48.1" height="14" rx="7" fill="#059669"/>
-<rect x="36" y="934" width="16" height="16" rx="4" fill="#0f766e"/>
-<text x="64.0" y="942.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">JavaScript</text>
-<text x="724.0" y="942.0" fill="#047857" font-size="26" font-weight="700" text-anchor="end" dominant-baseline="central">3,8%</text>
-<rect x="36" y="968" width="688" height="14" rx="7" fill="#d7f3e6"/>
-<rect x="36" y="968" width="26.4" height="14" rx="7" fill="#0f766e"/>
-<rect x="36" y="1010" width="16" height="16" rx="4" fill="#166534"/>
-<text x="64.0" y="1018.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Python</text>
-<text x="724.0" y="1018.0" fill="#047857" font-size="26" font-weight="700" text-anchor="end" dominant-baseline="central">3,2%</text>
-<rect x="36" y="1044" width="688" height="14" rx="7" fill="#d7f3e6"/>
-<rect x="36" y="1044" width="22.3" height="14" rx="7" fill="#166534"/>
-<rect x="36" y="1086" width="16" height="16" rx="4" fill="#10b981"/>
-<text x="64.0" y="1094.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">CSS</text>
-<text x="724.0" y="1094.0" fill="#047857" font-size="26" font-weight="700" text-anchor="end" dominant-baseline="central">2,4%</text>
-<rect x="36" y="1120" width="688" height="14" rx="7" fill="#d7f3e6"/>
-<rect x="36" y="1120" width="16.3" height="14" rx="7" fill="#10b981"/>
-<rect x="36" y="1162" width="16" height="16" rx="4" fill="#065f46"/>
-<text x="64.0" y="1170.0" fill="#052e22" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Otros</text>
-<text x="724.0" y="1170.0" fill="#047857" font-size="26" font-weight="700" text-anchor="end" dominant-baseline="central">3,8%</text>
-<rect x="36" y="1196" width="688" height="14" rx="7" fill="#d7f3e6"/>
-<rect x="36" y="1196" width="26.3" height="14" rx="7" fill="#065f46"/>
-</g><rect x="1" y="1" width="758" height="1258" rx="27" fill="none" stroke="#b7e7d4" stroke-width="1.5"/>
+  <defs><filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000000" flood-opacity="0.38"/></filter></defs>
+  <rect x="14.0" y="14.0" width="732.0" height="1175.3" rx="36" fill="#0A0A0A" filter="url(#shadow)"/>
+<rect x="42.0" y="42.0" width="171.6" height="46.0" rx="23.0" fill="#ACE524"/>
+<text x="127.8" y="65.0" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="1.4">LENGUAJES</text>
+<text x="42.0" y="134.2" fill="#FFFFFF" font-size="52" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="-1.6">Analíticas</text>
+<text x="42.0" y="177.3" fill="#FFFFFF" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="central">Por bytes en los repositorios públicos.</text>
+<text x="42.0" y="221.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="start" dominant-baseline="central">TypeScript</text>
+<text x="718.0" y="221.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="end" dominant-baseline="central">79,7%</text>
+<rect x="42.0" y="245.3" width="676.0" height="30.0" rx="15.0" fill="#FFFFFF"/>
+<rect x="42.0" y="245.3" width="539.0" height="30.0" rx="15.0" fill="#ACE524"/>
+<text x="42.0" y="309.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="start" dominant-baseline="central">HTML</text>
+<text x="718.0" y="309.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="end" dominant-baseline="central">7,0%</text>
+<rect x="42.0" y="333.3" width="676.0" height="30.0" rx="15.0" fill="#FFFFFF"/>
+<rect x="42.0" y="333.3" width="47.3" height="30.0" rx="15.0" fill="#ACE524"/>
+<text x="42.0" y="397.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="start" dominant-baseline="central">JavaScript</text>
+<text x="718.0" y="397.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="end" dominant-baseline="central">3,8%</text>
+<rect x="42.0" y="421.3" width="676.0" height="30.0" rx="15.0" fill="#FFFFFF"/>
+<rect x="42.0" y="421.3" width="26.0" height="30.0" rx="15.0" fill="#ACE524"/>
+<text x="42.0" y="485.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="start" dominant-baseline="central">Python</text>
+<text x="718.0" y="485.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="end" dominant-baseline="central">3,2%</text>
+<rect x="42.0" y="509.3" width="676.0" height="30.0" rx="15.0" fill="#FFFFFF"/>
+<rect x="42.0" y="509.3" width="21.9" height="30.0" rx="15.0" fill="#ACE524"/>
+<text x="42.0" y="573.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="start" dominant-baseline="central">CSS</text>
+<text x="718.0" y="573.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="end" dominant-baseline="central">2,4%</text>
+<rect x="42.0" y="597.3" width="676.0" height="30.0" rx="15.0" fill="#FFFFFF"/>
+<rect x="42.0" y="597.3" width="16.0" height="30.0" rx="15.0" fill="#ACE524"/>
+<text x="42.0" y="661.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="start" dominant-baseline="central">Otros</text>
+<text x="718.0" y="661.3" fill="#FFFFFF" font-size="28" font-weight="800" text-anchor="end" dominant-baseline="central">3,8%</text>
+<rect x="42.0" y="685.3" width="676.0" height="30.0" rx="15.0" fill="#FFFFFF"/>
+<rect x="42.0" y="685.3" width="25.9" height="30.0" rx="15.0" fill="#ACE524"/>
+<rect x="42.0" y="741.3" width="112.6" height="46.0" rx="23.0" fill="#ACE524"/>
+<text x="98.3" y="764.3" fill="#000000" font-size="20" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="1.4">STACK</text>
+<text x="42.0" y="817.3" fill="#ACE524" font-size="22" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="0.4">Frontend</text>
+<text x="42.0" y="853.3" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">TypeScript · React · Next.js · Flutter</text>
+<text x="42.0" y="901.3" fill="#ACE524" font-size="22" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="0.4">Backend y banca</text>
+<text x="42.0" y="937.3" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Node.js · NestJS · Python · FastAPI · .NET</text>
+<text x="42.0" y="973.3" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Bancamiga · BNC · Bancaribe</text>
+<text x="42.0" y="1021.3" fill="#ACE524" font-size="22" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="0.4">IA y datos</text>
+<text x="42.0" y="1057.3" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">RAG · Agentes · Visión · PostgreSQL</text>
+<text x="42.0" y="1105.3" fill="#ACE524" font-size="22" font-weight="800" text-anchor="start" dominant-baseline="central" letter-spacing="0.4">Infraestructura</text>
+<text x="42.0" y="1141.3" fill="#FFFFFF" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="central">Docker · Cloudflare · Supabase · Vercel</text>
+<rect x="14.0" y="14.0" width="732.0" height="1175.3" rx="36" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
 </svg>

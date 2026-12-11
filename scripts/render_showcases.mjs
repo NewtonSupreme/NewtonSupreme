@@ -141,22 +141,15 @@ const CARDS = [
   },
 ];
 
-function whatsapp(mode) {
-  const dark = mode === "dark";
-  const bg = dark ? "#0c1612" : "#efe7de";
-  const head = dark ? "#10261c" : "#f7f5f3";
-  const name = dark ? "#f4fbf7" : "#111b21";
-  const status = dark ? "#4ade80" : "#047857";
-  const incoming = dark ? "#16281f" : "#ffffff";
-  const incomingText = dark ? "#f4fbf7" : "#111b21";
-  const outgoing = dark ? "#0e6b4c" : "#d9fdd3";
-  const outgoingText = dark ? "#f4fbf7" : "#111b21";
-  const time = dark ? "rgba(244,251,247,0.72)" : "rgba(17,27,33,0.62)";
-  const inputBg = dark ? "#10261c" : "#ffffff";
-  const inputText = dark ? "#9ec9b6" : "#667781";
-  const pattern = dark
-    ? "radial-gradient(rgba(52,211,153,0.08) 1.1px, transparent 1.2px)"
-    : "radial-gradient(rgba(4,120,87,0.10) 1.1px, transparent 1.2px)";
+function whatsapp(surface) {
+  const ink = surface === "ink";
+  const bg = ink ? "#0A0A0A" : "#F5F5F7";
+  const head = ink ? "#111111" : "#FFFFFF";
+  const name = ink ? "#FFFFFF" : "#000000";
+  const line = ink ? "#FFFFFF" : "#000000";
+  const incoming = ink ? "#111111" : "#FFFFFF";
+  const incomingText = ink ? "#FFFFFF" : "#000000";
+  const time = ink ? "#FFFFFF" : "#000000";
   const messages = [
     ["in", "¿Cupo hoy para cambio de aceite del Corolla?", "10:14"],
     ["out", "Sí. Hoy 4:30 pm o mañana 9:00 am. Incluye filtro.", "10:14"],
@@ -172,12 +165,12 @@ function whatsapp(mode) {
       </div>`;
     })
     .join("");
-  return `<div class="wa" style="--bg:${bg};--head:${head};--name:${name};--status:${status};--in:${incoming};--intext:${incomingText};--out:${outgoing};--outtext:${outgoingText};--time:${time};--input:${inputBg};--ph:${inputText};--pattern:${pattern}">
+  return `<div class="wa" style="--bg:${bg};--head:${head};--name:${name};--line:${line};--in:${incoming};--intext:${incomingText};--time:${time}">
     <header>
       <div class="avatar">LT</div>
       <div>
         <strong>Lycos Team</strong>
-        <em>en línea · taller</em>
+        <em><b>en línea</b> · taller</em>
       </div>
     </header>
     <div class="thread">${bubbles}</div>
@@ -188,34 +181,41 @@ function whatsapp(mode) {
   </div>`;
 }
 
-function screen(card, mode) {
-  if (card.mock === "whatsapp") return whatsapp(mode);
-  const src = file(card.shot[mode]);
+function surfaceFor(mode, index) {
+  const paper = mode === "dark" ? index % 2 === 0 : index % 2 === 1;
+  return paper ? "paper" : "ink";
+}
+
+function screen(card, surface) {
+  if (card.mock === "whatsapp") return whatsapp(surface);
+  const src = file(card.shot[surface === "ink" ? "dark" : "light"]);
   const fit = card.fit || "cover";
   return `<img class="shot" alt="" src="${src}" style="object-fit:${fit};object-position:${card.focus}"/>`;
 }
 
-function cardHTML(card, mode) {
-  const live = card.live
-    ? `<span class="live"><i></i>En vivo</span>`
-    : "";
-  return `<article class="card ${mode}">
-    <div class="glow"></div>
-    <div class="grid"></div>
-    <div class="frame">
-      <div class="chrome">
-        <span class="dots"><b></b><b></b><b></b></span>
-        <span class="url">${card.chrome}</span>
-        ${live}
+function cardHTML(card, mode, index) {
+  const surface = surfaceFor(mode, index);
+  const live = card.live ? `<span class="live"><i></i>En vivo</span>` : "";
+  const pills = card.meta
+    .split(" · ")
+    .map((item) => `<span class="pill">${item}</span>`)
+    .join("");
+  return `<div class="wrap">
+    <article class="card ${surface}">
+      <div class="stage">${screen(card, surface)}</div>
+      <div class="body">
+        <div class="topline">
+          <span class="url">${card.chrome}</span>
+          ${live}
+        </div>
+        <p class="kicker"><span>${card.kicker}</span></p>
+        <h2>${card.title}</h2>
+        <p class="desc">${card.desc}</p>
+        <div class="pills">${pills}</div>
+        <div class="cta">${card.cta}</div>
       </div>
-      <div class="stage">${screen(card, mode)}</div>
-    </div>
-    <p class="kicker">${card.kicker}</p>
-    <h2>${card.title}</h2>
-    <p class="desc">${card.desc}</p>
-    <p class="meta">${card.meta}</p>
-    <div class="cta">${card.cta}</div>
-  </article>`;
+    </article>
+  </div>`;
 }
 
 const css = `
@@ -228,173 +228,157 @@ const css = `
 * { box-sizing: border-box; }
 html, body { margin: 0; background: transparent; }
 body { font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif; }
+.wrap { width: 760px; padding: 18px 16px 36px; background: transparent; }
 .card {
-  position: relative;
-  width: 760px;
-  padding: 30px 30px 32px;
-  border-radius: 32px;
+  border-radius: 36px;
   overflow: hidden;
 }
-.card.dark {
-  color: #f4fbf7;
-  background:
-    radial-gradient(820px 380px at 108% -8%, rgba(16,185,129,0.34), transparent 58%),
-    radial-gradient(640px 360px at -12% 112%, rgba(74,222,128,0.14), transparent 52%),
-    linear-gradient(180deg, #0c1a14 0%, #050a08 72%);
-  box-shadow: inset 0 1px 0 rgba(187,247,208,0.22), inset 0 0 0 1.5px rgba(52,211,153,0.28);
+.card.ink {
+  background: #0A0A0A;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 18px 32px rgba(0,0,0,0.55);
 }
-.card.light {
-  color: #052e22;
-  background:
-    radial-gradient(780px 360px at 108% -12%, rgba(16,185,129,0.22), transparent 56%),
-    radial-gradient(560px 320px at -8% 118%, rgba(5,150,105,0.12), transparent 50%),
-    linear-gradient(180deg, #ffffff 0%, #f2fbf7 100%);
-  box-shadow: inset 0 1px 0 #ffffff, inset 0 0 0 1.5px rgba(4,120,87,0.16);
+.card.paper {
+  background: #FFFFFF;
+  color: #000000;
+  box-shadow: 0 0 0 2px #000000, 0 18px 32px rgba(0,0,0,0.28);
 }
-.glow, .grid { position: absolute; inset: 0; pointer-events: none; }
-.grid {
-  background-image:
-    linear-gradient(rgba(16,185,129,0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16,185,129,0.13) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(120% 80% at 80% 0%, #000 10%, transparent 70%);
-}
-.frame {
+.stage {
   position: relative;
-  border-radius: 22px;
+  height: 470px;
+  margin: 14px 14px 0;
+  border-radius: 28px;
   overflow: hidden;
-  box-shadow: 0 18px 40px rgba(0,0,0,0.28), 0 0 0 1px rgba(16,185,129,0.35);
+  background: #111111;
 }
-.dark .frame { background: #07110d; box-shadow: 0 22px 44px rgba(0,0,0,0.45), 0 0 0 1px rgba(52,211,153,0.42), 0 0 48px rgba(16,185,129,0.16); }
-.light .frame { background: #ffffff; }
-.chrome {
-  height: 54px;
+.ink .stage { box-shadow: 0 0 0 2px #FFFFFF, 0 16px 28px rgba(0,0,0,0.45); }
+.paper .stage { box-shadow: 0 0 0 2px #000000, 0 16px 28px rgba(0,0,0,0.28); }
+.shot { width: 100%; height: 100%; display: block; }
+.topline {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 0 16px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
-.dark .chrome { background: #0e1c16; color: #d7efe4; }
-.light .chrome { background: #f4fbf7; color: #1d5c45; border-bottom: 1px solid #d7f3e6; }
-.dots { display: flex; gap: 7px; }
-.dots b { width: 12px; height: 12px; border-radius: 50%; display: block; }
-.dots b:nth-child(1) { background: #fb7185; }
-.dots b:nth-child(2) { background: #fbbf24; }
-.dots b:nth-child(3) { background: #34d399; }
 .url {
-  flex: 1;
-  text-align: center;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  max-width: 70%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.ink .url { background: #FFFFFF; color: #000000; }
+.paper .url { background: #0A0A0A; color: #FFFFFF; }
 .live {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 18px;
-  font-weight: 700;
-  color: #047857;
-  background: #d1fae5;
+  background: #ACE524;
+  color: #000000;
   border-radius: 999px;
-  padding: 6px 12px 6px 10px;
+  padding: 8px 14px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
-.dark .live { color: #052e22; background: #4ade80; }
-.live i { width: 9px; height: 9px; border-radius: 50%; background: #047857; display: block; }
-.dark .live i { background: #052e22; }
-.stage { height: 438px; background: #07110d; }
-.light .stage { background: #e7f6ef; }
-.shot { width: 100%; height: 100%; object-fit: cover; display: block; }
-.kicker {
-  position: relative;
-  margin: 26px 4px 0;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.live i { width: 10px; height: 10px; border-radius: 50%; background: #000000; display: block; }
+.body { padding: 22px 22px 24px; }
+.kicker { margin: 0; }
+.kicker span {
+  display: inline-flex;
+  align-items: center;
+  background: #ACE524;
+  color: #000000;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #047857;
 }
-.dark .kicker { color: #4ade80; }
 h2 {
-  position: relative;
-  margin: 8px 4px 0;
-  font-size: 52px;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 750;
+  margin: 16px 0 0;
+  font-size: 58px;
+  line-height: 0.94;
+  letter-spacing: -0.048em;
+  font-weight: 800;
 }
 .desc {
-  position: relative;
-  margin: 12px 4px 0;
-  font-size: 28px;
-  line-height: 1.32;
+  margin: 12px 0 0;
+  font-size: 30px;
+  line-height: 1.22;
   font-weight: 500;
-  max-width: 680px;
+  letter-spacing: -0.025em;
 }
-.dark .desc { color: #d5eee3; }
-.light .desc { color: #1d5c45; }
-.meta {
-  position: relative;
-  margin: 16px 4px 0;
-  font-size: 24px;
-  font-weight: 700;
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.pill {
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
-.dark .meta { color: #a7f3d0; }
-.light .meta { color: #047857; }
+.ink .pill { background: #FFFFFF; color: #000000; }
+.paper .pill { background: #0A0A0A; color: #FFFFFF; }
 .cta {
-  position: relative;
-  margin: 20px 4px 0;
-  height: 78px;
-  border-radius: 18px;
+  margin-top: 18px;
+  height: 84px;
+  border-radius: 999px;
+  background: #ACE524;
+  color: #000000;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
-.dark .cta {
-  background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
-  color: #052e22;
-  box-shadow: 0 10px 24px rgba(16,185,129,0.28), inset 0 1px 0 rgba(255,255,255,0.45);
-}
-.light .cta {
-  background: linear-gradient(180deg, #059669 0%, #047857 100%);
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(4,120,87,0.22), inset 0 1px 0 rgba(255,255,255,0.28);
-}
-.wa { height: 100%; display: flex; flex-direction: column; background: var(--bg); background-image: var(--pattern); background-size: 14px 14px; }
-.wa header { height: 68px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--head); }
+.wa { height: 100%; display: flex; flex-direction: column; background: var(--bg); }
+.wa header { height: 78px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--head); border-bottom: 2px solid var(--line); }
 .avatar {
   width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center;
-  background: linear-gradient(160deg, #4ade80, #047857);
-  color: #052e22; font-weight: 800; font-size: 20px;
+  background: #ACE524;
+  color: #000000; font-weight: 800; font-size: 20px; letter-spacing: -0.04em;
 }
-.wa header strong { display: block; font-size: 24px; color: var(--name); letter-spacing: -0.02em; }
-.wa header em { display: block; margin-top: 2px; font-style: normal; font-size: 18px; font-weight: 650; color: var(--status); }
-.thread { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 10px 14px 6px; }
-.bubble { max-width: 92%; border-radius: 16px; padding: 10px 14px 6px; }
-.bubble.in { align-self: flex-start; background: var(--in); color: var(--intext); border-top-left-radius: 5px; }
-.bubble.out { align-self: flex-end; background: var(--out); color: var(--outtext); border-top-right-radius: 5px; }
-.bubble p { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; }
-.bubble span { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 4px; font-size: 16px; font-weight: 650; color: var(--time); }
-.bubble i { font-style: normal; color: #4ade80; font-weight: 800; }
-.wa footer { height: 62px; display: flex; align-items: center; gap: 10px; padding: 0 12px 10px; }
+.wa header strong { display: block; font-size: 24px; color: var(--name); letter-spacing: -0.03em; }
+.wa header em { display: block; margin-top: 4px; font-style: normal; font-size: 16px; font-weight: 700; color: var(--name); }
+.wa header em b {
+  font-style: normal;
+  background: #ACE524;
+  color: #000000;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.thread { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 12px 14px; }
+.bubble { max-width: 92%; border-radius: 22px; padding: 12px 14px 8px; }
+.bubble.in { align-self: flex-start; background: var(--in); color: var(--intext); border: 2px solid var(--line); border-top-left-radius: 6px; }
+.bubble.out { align-self: flex-end; background: #ACE524; color: #000000; border-top-right-radius: 6px; }
+.bubble p { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 650; letter-spacing: -0.02em; }
+.bubble span { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--time); }
+.bubble.out span { color: #000000; }
+.bubble i { font-style: normal; font-weight: 800; }
+.wa footer { height: 72px; display: flex; align-items: center; gap: 10px; padding: 0 12px 12px; }
 .field {
-  flex: 1; height: 50px; border-radius: 999px; background: var(--input);
+  flex: 1; height: 52px; border-radius: 999px; background: var(--head);
+  border: 2px solid var(--line);
   display: flex; align-items: center; padding: 0 18px;
-  font-size: 20px; color: var(--ph); font-weight: 560;
+  font-size: 20px; color: var(--name); font-weight: 600;
 }
 .send {
-  width: 50px; height: 50px; border-radius: 50%;
+  width: 52px; height: 52px; border-radius: 50%;
   display: grid; place-items: center;
-  background: #22c55e; color: #052e22; font-size: 20px; font-weight: 800;
+  background: #ACE524; color: #000000; font-size: 20px; font-weight: 800;
 }
 `;
 
-function pageFor(card, mode) {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${cardHTML(card, mode)}</body></html>`;
+function pageFor(card, mode, index) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${cardHTML(card, mode, index)}</body></html>`;
 }
 
 function toWebp(png, webp) {
@@ -426,13 +410,14 @@ const manifest = !only && false ? {} : only && existsSync(manifestPath) ? JSON.p
 
 for (const card of selected) {
   for (const mode of ["dark", "light"]) {
+    const index = CARDS.findIndex((item) => item.slug === card.slug);
     const htmlPath = `${tmp}/${card.slug}-${mode}.html`;
-    writeFileSync(htmlPath, pageFor(card, mode));
+    writeFileSync(htmlPath, pageFor(card, mode, index));
     await page.goto(`file://${htmlPath}`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(120);
     const png = `${tmp}/${card.slug}-${mode}.png`;
-    await page.locator(".card").screenshot({ path: png, omitBackground: true });
+    await page.locator(".wrap").screenshot({ path: png, omitBackground: true });
     const webp = resolve(outDir, `${card.slug}-${mode}.webp`);
     const size = toWebp(png, webp);
     const cssW = size.w / 2;
