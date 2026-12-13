@@ -92,29 +92,29 @@
 <text x="32.0" y="1316.0" fill="#C8C8C8" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="central">Bytes en los repositorios públicos.</text>
 <rect x="32" y="1344" width="14" height="14" rx="4" fill="#ACE524"/>
 <text x="56.0" y="1351.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">TypeScript</text>
-<text x="728.0" y="1351.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">80,0%</text>
+<text x="728.0" y="1351.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">80,3%</text>
 <rect x="32" y="1374" width="696" height="12" rx="6" fill="#1C1C1C"/>
-<rect class="bar" x="32" y="1374" width="556.9" height="12" rx="6" fill="#ACE524"/>
+<rect class="bar" x="32" y="1374" width="559.2" height="12" rx="6" fill="#ACE524"/>
 <rect x="32" y="1406" width="14" height="14" rx="4" fill="#FFFFFF"/>
 <text x="56.0" y="1413.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">HTML</text>
-<text x="728.0" y="1413.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">6,9%</text>
+<text x="728.0" y="1413.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">6,7%</text>
 <rect x="32" y="1436" width="696" height="12" rx="6" fill="#1C1C1C"/>
-<rect class="bar" x="32" y="1436" width="48.2" height="12" rx="6" fill="#FFFFFF"/>
+<rect class="bar" x="32" y="1436" width="46.7" height="12" rx="6" fill="#FFFFFF"/>
 <rect x="32" y="1468" width="14" height="14" rx="4" fill="#C8C8C8"/>
 <text x="56.0" y="1475.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">JavaScript</text>
-<text x="728.0" y="1475.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">3,8%</text>
+<text x="728.0" y="1475.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">3,7%</text>
 <rect x="32" y="1498" width="696" height="12" rx="6" fill="#1C1C1C"/>
-<rect class="bar" x="32" y="1498" width="26.5" height="12" rx="6" fill="#C8C8C8"/>
+<rect class="bar" x="32" y="1498" width="25.9" height="12" rx="6" fill="#C8C8C8"/>
 <rect x="32" y="1530" width="14" height="14" rx="4" fill="#8A8A8A"/>
 <text x="56.0" y="1537.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Python</text>
-<text x="728.0" y="1537.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">3,5%</text>
+<text x="728.0" y="1537.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">3,4%</text>
 <rect x="32" y="1560" width="696" height="12" rx="6" fill="#1C1C1C"/>
-<rect class="bar" x="32" y="1560" width="24.3" height="12" rx="6" fill="#8A8A8A"/>
+<rect class="bar" x="32" y="1560" width="23.4" height="12" rx="6" fill="#8A8A8A"/>
 <rect x="32" y="1592" width="14" height="14" rx="4" fill="#5C5C5C"/>
 <text x="56.0" y="1599.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">CSS</text>
-<text x="728.0" y="1599.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">2,3%</text>
+<text x="728.0" y="1599.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">2,4%</text>
 <rect x="32" y="1622" width="696" height="12" rx="6" fill="#1C1C1C"/>
-<rect class="bar" x="32" y="1622" width="15.9" height="12" rx="6" fill="#5C5C5C"/>
+<rect class="bar" x="32" y="1622" width="16.7" height="12" rx="6" fill="#5C5C5C"/>
 <rect x="32" y="1654" width="14" height="14" rx="4" fill="#E8E8E8"/>
 <text x="56.0" y="1661.0" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="start" dominant-baseline="central">Otros</text>
 <text x="728.0" y="1661.0" fill="#ACE524" font-size="22" font-weight="700" text-anchor="end" dominant-baseline="central">3,5%</text>
