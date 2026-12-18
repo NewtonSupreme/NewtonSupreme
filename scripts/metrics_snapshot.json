@@ -1,10 +1,10 @@
 {
-  "commits_year": 509,
-  "public_repos": 15,
+  "commits_year": 52,
+  "public_repos": 14,
   "stars": 2,
-  "current_streak": 0,
+  "current_streak": 1,
   "longest_streak": 19,
-  "total_contributions": 1256,
+  "total_contributions": 1257,
   "weekly": [
     0,
     0,
@@ -58,18 +58,17 @@
     1,
     0,
     43,
-    18
+    19
   ],
   "languages": {
-    "TypeScript": 6722385,
+    "TypeScript": 1241197,
     "Aiken": 71663,
     "HTML": 561698,
-    "CSS": 200810,
-    "JavaScript": 310833,
+    "CSS": 189406,
+    "JavaScript": 109532,
     "Just": 9501,
-    "Shell": 20802,
-    "Python": 281858,
-    "PLpgSQL": 122930,
+    "Shell": 8108,
+    "Python": 210910,
     "Java": 22042,
     "PHP": 52175,
     "Hack": 20650
@@ -82,10 +81,6 @@
     "NewtonSupreme": {
       "stars": 0,
       "language": "Python"
-    },
-    "lycos-team-whatsapp-bot": {
-      "stars": 0,
-      "language": "TypeScript"
     },
     "Portafolio_V2": {
       "stars": 0,
@@ -133,8 +128,9 @@
     }
   },
   "private_repos": 21,
-  "contributions_span": 1335,
+  "contributions_span": 1336,
   "achievements": [
+    "pair-extraordinaire",
     "pull-shark",
     "yolo"
   ]
